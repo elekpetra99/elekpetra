@@ -47,12 +47,7 @@ function HeroContent() {
             <span>Elek</span>
             <span className="accent">Petra</span>
           </h1>
-          <p className="lead">
-            {lang === "hu" 
-              ? "A klasszikus repertoár mély értelmezése és a zenei történetmesélés iránti elkötelezettséggel, minden fellépésben a hangversenytermek intimitását és a színpadi jelenlét erejét keresem."
-              : "With a deep commitment to the classical repertoire and a nuanced understanding of musical storytelling, I bring both intimate concert experiences and powerful stage presence to every performance."
-            }
-          </p>
+          <p className="lead">{t.hero.lead}</p>
           
           <div className="buttons">
             <a href="#repertoire" className="btn btn-primary">{t.hero.ctaMasterclasses}</a>

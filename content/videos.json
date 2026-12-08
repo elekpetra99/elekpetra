@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "GHsTEDt9gKw",
+      "title": { "hu": "W. A. Mozart: Ah se in ciel, benigne stelle — koncertária", "en": "W. A. Mozart: Ah se in ciel, benigne stelle — concert aria" },
+      "meta": { "hu": "MA diplomahangverseny — Era Nova Kamarazenekar", "en": "MA graduation concert — Era Nova Chamber Orchestra" }
+    },
+    {
+      "id": "WeKK1tGtkuc",
+      "title": { "hu": "KvintEsszencia Mesteriskola hallgatója (2024–2025)", "en": "KvintEsszencia Masterclass student (2024–2025)" },
+      "meta": { "hu": "KvintEsszencia Mesteriskola", "en": "KvintEsszencia Masterclass" }
+    },
+    {
+      "id": "z4F5TM7jCUE",
+      "title": { "hu": "A Kvintesszencia Mesteriskola bemutatja: Elek Petra", "en": "The Kvintesszencia Masterclass presents: Petra Elek" },
+      "meta": { "hu": "KvintEsszencia Mesteriskola", "en": "KvintEsszencia Masterclass" }
+    },
+    {
+      "id": "sxM38mWL7G8",
+      "title": { "hu": "Az Era Nova Kamarazenekar és Marley Erickson hegedűművész koncertje", "en": "Era Nova Chamber Orchestra with violinist Marley Erickson" },
+      "meta": { "hu": "Ars Sacra Fesztivál", "en": "Ars Sacra Festival" }
+    }
+  ]
+}

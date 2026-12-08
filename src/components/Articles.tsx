@@ -1,67 +1,45 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageContext";
+import { pick } from "@/lib/content";
 
-type Article = {
-  source: string;
-  title: string;
-  excerpt: string;
-  url: string;
-  date: string;
-  image: string;
-};
-
-// Same article for both languages — the piece itself is Hungarian press, so
-// title/excerpt/source stay verbatim; only the date and the section labels localize.
-const articlesEn: Article[] = [
-  {
-    source: "Tenger Média",
-    title: "Lelkes közönségre számíthatnak a fiatalok",
-    excerpt:
-      "Visszatér a TehetségKert a VeszprémFestre, de Kőszegen is bemutatkoznak a MOL – Új Európa Alapítvány által támogatott fiatal művészek.",
-    url: "https://tenger.media/2026/06/28/tehetsegkert-mol-uj-europa-alapitvany-veszpremfeszt-koszeg",
-    date: "June 28, 2026",
-    image: "/articles-tehetsegkert.jpg?v=1",
-  },
-];
-
-const articlesHu: Article[] = [
-  { ...articlesEn[0], date: "2026. június 28." },
-];
-
+// The pieces themselves are Hungarian press, so title/excerpt/source stay
+// verbatim in both languages; only the date is a bilingual field.
 export function Articles() {
-  const { lang } = useLanguage();
-  const articles = lang === "en" ? articlesEn : articlesHu;
+  const { t, lang, content } = useLanguage();
 
   return (
     <section
       id="articles"
       className="section-alt"
       tabIndex={-1}
-      aria-label={lang === "en" ? "Articles" : "Cikkek"}
+      aria-label={t.articles.title}
     >
       <div className="media-content">
-        <h2>{lang === "en" ? "Articles" : "Cikkek"}</h2>
-        <p className="media-intro">{lang === "en" ? "Press coverage and articles." : "Sajtómegjelenések és cikkek."}</p>
+        <h2>{t.articles.title}</h2>
+        <p className="media-intro">{t.articles.intro}</p>
 
         <div className="articles-list">
-          {articles.map((a, i) => (
-            <a
-              key={i}
-              href={a.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="article-item"
-            >
-              <img src={a.image} alt={a.title} className="article-image" loading="lazy" />
-              <div className="article-body">
-                <span className="article-source">{a.source}</span>
-                <span className="article-title">{a.title}</span>
-                <span className="article-excerpt">{a.excerpt}</span>
-                <span className="article-date">{a.date}</span>
-              </div>
-            </a>
-          ))}
+          {content.articles.items.map((a) => {
+            const title = pick(a.title, lang);
+            return (
+              <a
+                key={a.url}
+                href={a.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="article-item"
+              >
+                <img src={a.image} alt={title} className="article-image" loading="lazy" />
+                <div className="article-body">
+                  <span className="article-source">{a.source}</span>
+                  <span className="article-title">{title}</span>
+                  <span className="article-excerpt">{pick(a.excerpt, lang)}</span>
+                  <span className="article-date">{pick(a.date, lang)}</span>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>

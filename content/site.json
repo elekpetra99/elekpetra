@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "about": { "hu": "Rólam", "en": "About" },
+    "masterclasses": { "hu": "Mesterkurzusok", "en": "Masterclasses" },
+    "media": { "hu": "Média", "en": "Media" },
+    "videos": { "hu": "Videók", "en": "Videos" },
+    "articles": { "hu": "Cikkek", "en": "Articles" },
+    "contact": { "hu": "Kapcsolat", "en": "Contact" }
+  },
+  "hero": {
+    "tagline": { "hu": "Szoprán", "en": "Soprano" },
+    "lead": {
+      "hu": "A klasszikus repertoár mély értelmezése és a zenei történetmesélés iránti elkötelezettséggel, minden fellépésben a hangversenytermek intimitását és a színpadi jelenlét erejét keresem.",
+      "en": "With a deep commitment to the classical repertoire and a nuanced understanding of musical storytelling, I bring both intimate concert experiences and powerful stage presence to every performance."
+    },
+    "ctaMasterclasses": { "hu": "Mesterkurzusok", "en": "Masterclasses" },
+    "ctaContact": { "hu": "Kapcsolat", "en": "Get in Touch" }
+  },
+  "about": {
+    "title": { "hu": "Rólam", "en": "About" },
+    "bio": [
+      {
+        "hu": "Elek Petra szoprán. Klasszikus ének (BA, 2019–2022), majd oratórium- és dalének (MA, 2022–2024) szakon szerzett diplomát a Liszt Ferenc Zeneművészeti Egyetemen.",
+        "en": "Petra Elek is a soprano. She completed her BA in Classical Singing (2019–2022) and her MA in Oratorio and Art Song (2022–2024) at the Franz Liszt Academy of Music in Budapest."
+      },
+      {
+        "hu": "2024-től a Pécsi Tudományegyetem Kvintesszencia Mesteriskola posztgraduális képzésének hallgatója, Miklósa Erika irányításával.",
+        "en": "Since 2024 she has been a postgraduate student of the Kvintesszencia Masterclass programme at the University of Pécs, under Erika Miklósa."
+      },
+      {
+        "hu": "Rendszeresen fellép koncerteken, fesztiválokon és operaprodukciókban.",
+        "en": "She performs regularly in concerts, festivals and opera productions."
+      }
+    ],
+    "studies": { "hu": "Tanulmányok", "en": "Studies" },
+    "collaborations": { "hu": "Együttműködések és kulturális tevékenység", "en": "Collaborations & Cultural Activities" },
+    "competitions": { "hu": "Versenyek, meghallgatások, eredmények", "en": "Competitions, Auditions & Results" }
+  },
+  "masterclasses": {
+    "title": { "hu": "Mesterkurzusok", "en": "Masterclasses" },
+    "intro": { "hu": "Mesterkurzusok és nyári akadémiák.", "en": "Masterclasses and summer academies." }
+  },
+  "media": {
+    "title": { "hu": "Média", "en": "Media" },
+    "intro": { "hu": "", "en": "" }
+  },
+  "videos": {
+    "title": { "hu": "Videók", "en": "Videos" },
+    "intro": { "hu": "Felvételek és portréfilmek.", "en": "Performances and portraits." }
+  },
+  "articles": {
+    "title": { "hu": "Cikkek", "en": "Articles" },
+    "intro": { "hu": "Sajtómegjelenések és cikkek.", "en": "Press coverage and articles." }
+  },
+  "contact": {
+    "title": { "hu": "Kapcsolat", "en": "Contact" },
+    "intro": { "hu": "Fellépések és együttműködések.", "en": "For bookings and collaborations." },
+    "management": { "hu": "Menedzsment & fellépések", "en": "Management & Bookings" },
+    "social": { "hu": "Közösségi", "en": "Social" },
+    "email": { "hu": "petraelek.management@gmail.com", "en": "petraelek.management@gmail.com" },
+    "instagramLabel": { "hu": "@elektra.579", "en": "@elektra.579" },
+    "instagramUrl": "https://www.instagram.com/elektra.579",
+    "form": {
+      "send": { "hu": "Üzenet küldése", "en": "Send Message" },
+      "name": { "hu": "Név", "en": "Name" },
+      "email": { "hu": "Email", "en": "Email" },
+      "message": { "hu": "Üzenet", "en": "Message" },
+      "sending": { "hu": "Küldés…", "en": "Sending…" },
+      "sent": { "hu": "Köszönjük — üzenet elküldve.", "en": "Thank you — your message has been sent." },
+      "sendError": {
+        "hu": "Hiba történt, kérjük próbálja újra, vagy írjon a fenti email címre.",
+        "en": "Something went wrong, please try again or write directly to the email above."
+      }
+    }
+  },
+  "footer": {
+    "name": "Elek Petra",
+    "rights": { "hu": "Minden jog fenntartva.", "en": "All rights reserved." }
+  }
+}

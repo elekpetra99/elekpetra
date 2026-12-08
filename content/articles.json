@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "source": "Tenger Média",
+      "title": {
+        "hu": "Lelkes közönségre számíthatnak a fiatalok",
+        "en": "Lelkes közönségre számíthatnak a fiatalok"
+      },
+      "excerpt": {
+        "hu": "Visszatér a TehetségKert a VeszprémFestre, de Kőszegen is bemutatkoznak a MOL – Új Európa Alapítvány által támogatott fiatal művészek.",
+        "en": "Visszatér a TehetségKert a VeszprémFestre, de Kőszegen is bemutatkoznak a MOL – Új Európa Alapítvány által támogatott fiatal művészek."
+      },
+      "url": "https://tenger.media/2026/06/28/tehetsegkert-mol-uj-europa-alapitvany-veszpremfeszt-koszeg",
+      "date": { "hu": "2026. június 28.", "en": "June 28, 2026" },
+      "image": "/articles-tehetsegkert.jpg?v=1"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "items": [
+    {
+      "id": "gallery-01",
+      "src": "/gallery-01.jpg?v=3",
+      "base": "/opt/gallery-01",
+      "caption": {
+        "hu": "Kvintesszencia Mesteriskola 2024/25",
+        "en": "Kvintesszencia Mesteriskola 2024/25"
+      },
+      "alt": {
+        "hu": "Elek Petra — Kvintesszencia Mesteriskola 2024/25",
+        "en": "Elek Petra — Kvintesszencia Mesteriskola 2024/25"
+      },
+      "focus": {
+        "x": 50,
+        "y": 44
+      }
+    },
+    {
+      "id": "gallery-02",
+      "src": "/gallery-02.jpg?v=3",
+      "base": "/opt/gallery-02",
+      "caption": {
+        "hu": "Kvintesszencia Mesteriskola 2024/25",
+        "en": "Kvintesszencia Mesteriskola 2024/25"
+      },
+      "alt": {
+        "hu": "Elek Petra — Kvintesszencia Mesteriskola 2024/25",
+        "en": "Elek Petra — Kvintesszencia Mesteriskola 2024/25"
+      },
+      "focus": {
+        "x": 49,
+        "y": 47
+      }
+    },
+    {
+      "id": "gallery-03",
+      "src": "/gallery-03.jpg?v=3",
+      "base": "/opt/gallery-03",
+      "caption": {
+        "hu": "Kvintesszencia Mesteriskola 2024/25",
+        "en": "Kvintesszencia Mesteriskola 2024/25"
+      },
+      "alt": {
+        "hu": "Elek Petra — Kvintesszencia Mesteriskola 2024/25",
+        "en": "Elek Petra — Kvintesszencia Mesteriskola 2024/25"
+      },
+      "focus": {
+        "x": 52,
+        "y": 48
+      }
+    },
+    {
+      "id": "gallery-04",
+      "src": "/gallery-04.jpg?v=3",
+      "base": "/opt/gallery-04",
+      "caption": {
+        "hu": "Kvintesszencia Mesteriskola 2025/26",
+        "en": "Kvintesszencia Mesteriskola 2025/26"
+      },
+      "alt": {
+        "hu": "Elek Petra — Kvintesszencia Mesteriskola 2025/26",
+        "en": "Elek Petra — Kvintesszencia Mesteriskola 2025/26"
+      },
+      "focus": {
+        "x": 39,
+        "y": 27
+      }
+    },
+    {
+      "id": "gallery-05",
+      "src": "/gallery-05.jpg?v=3",
+      "base": "/opt/gallery-05",
+      "caption": {
+        "hu": "Kvintesszencia Mesteriskola 2025/26",
+        "en": "Kvintesszencia Mesteriskola 2025/26"
+      },
+      "alt": {
+        "hu": "Elek Petra — Kvintesszencia Mesteriskola 2025/26",
+        "en": "Elek Petra — Kvintesszencia Mesteriskola 2025/26"
+      },
+      "focus": {
+        "x": 45,
+        "y": 30
+      }
+    },
+    {
+      "id": "gallery-06",
+      "src": "/gallery-06.jpg?v=3",
+      "base": "/opt/gallery-06",
+      "caption": {
+        "hu": "PIX Photostudio",
+        "en": "PIX Photostudio"
+      },
+      "alt": {
+        "hu": "Elek Petra — PIX Photostudio",
+        "en": "Elek Petra — PIX Photostudio"
+      },
+      "focus": {
+        "x": 50,
+        "y": 36
+      }
+    },
+    {
+      "id": "gallery-07",
+      "src": "/gallery-07.jpg?v=3",
+      "base": "/opt/gallery-07",
+      "caption": {
+        "hu": "PIX Photostudio",
+        "en": "PIX Photostudio"
+      },
+      "alt": {
+        "hu": "Elek Petra — PIX Photostudio",
+        "en": "Elek Petra — PIX Photostudio"
+      },
+      "focus": {
+        "x": 27,
+        "y": 28
+      }
+    },
+    {
+      "id": "gallery-08",
+      "src": "/gallery-08.jpg?v=3",
+      "base": "/opt/gallery-08",
+      "caption": {
+        "hu": "PIX Photostudio",
+        "en": "PIX Photostudio"
+      },
+      "alt": {
+        "hu": "Elek Petra — PIX Photostudio",
+        "en": "Elek Petra — PIX Photostudio"
+      },
+      "focus": {
+        "x": 51,
+        "y": 44
+      }
+    }
+  ]
+}
