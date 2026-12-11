@@ -31,7 +31,7 @@ function NavContent() {
           >
             HU
           </button>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <button
             type="button"
             onClick={() => setLang("en")}
