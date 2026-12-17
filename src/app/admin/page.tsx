@@ -78,7 +78,7 @@ const clock = () =>
 
 /* ------------------------------------------------------------------- page -- */
 
-export default function AdminPage() {
+function AdminApp() {
   const [status, setStatus] = useState<"loading" | "login" | "ready">("loading");
   const [published, setPublished] = useState<ContentBundle | null>(null);
   const [content, setContent] = useState<ContentBundle | null>(null);
@@ -402,4 +402,29 @@ export default function AdminPage() {
       </div>
     </div>
   );
+}
+
+
+/**
+ * Preview deployments (and only those) show a notice instead of the editor:
+ * the same build is public at preview.elekpetra.com, so it must never expose
+ * a login form or a working editor. Production is unchanged.
+ */
+function AdminDisabled() {
+  return (
+    <div className="login-wrap">
+      <div className="login">
+        <h1>Tartalomkezelő</h1>
+        <p>
+          Ez az oldal előnézeti példány. A tartalom itt nem szerkeszthető és nem közzétehető —
+          a tartalomkezelő csak az éles oldalon érhető el.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function AdminPage() {
+  if (process.env.NEXT_PUBLIC_ADMIN_DISABLED === "1") return <AdminDisabled />;
+  return <AdminApp />;
 }

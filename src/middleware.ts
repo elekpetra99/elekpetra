@@ -8,6 +8,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
 export async function middleware(request: NextRequest) {
+  // Preview deployments cannot write: no login, no content, no publish, no
+  // upload. The preview link is public, so the editor must not exist there.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ error: "admin_disabled_in_preview" }, { status: 404 });
+  }
+
   // The login endpoint has to be reachable without a session.
   if (request.nextUrl.pathname === "/api/admin/login") {
     return NextResponse.next();
