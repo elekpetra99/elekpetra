@@ -316,11 +316,14 @@ function AdminApp() {
             type="button"
             className="btn-a small preview-btn"
             aria-expanded={previewOpen}
-            onClick={() => setPreviewOpen((open) => !open)}
+            onClick={() => {
+              if (!previewOpen) mainRef.current?.scrollIntoView({ block: "start" });
+              setPreviewOpen((open) => !open);
+            }}
           >
             {previewOpen ? "Előnézet bezárása" : "Előnézet"}
           </button>
-          <button type="button" className="btn-a small" onClick={logout}>
+          <button type="button" className="btn-a small logout-btn" onClick={logout}>
             Kilépés
           </button>
         </div>
@@ -398,6 +401,34 @@ function AdminApp() {
           {active === "articles" && <ArticlesSection c={content} mutate={mutate} />}
 
           <div className="mobile-only">{publishPanel}</div>
+        </div>
+      </div>
+
+      {/* Sticky bottom action bar (mobile only): Publish never scrolls away. */}
+      <div className="mbar" role="region" aria-label="Közzététel">
+        {message && (
+          <p className={`msg ${message.kind}`} role="status">
+            {message.text}
+          </p>
+        )}
+        <div className="mbar-row">
+          <span className="mbar-status">
+            {dirty ? "Mentés…" : savedAt ? <>Mentve <b>{savedAt}</b></> : "Nincs módosítás"}
+          </span>
+          <button
+            type="button"
+            className="btn-a"
+            aria-expanded={previewOpen}
+            onClick={() => {
+              if (!previewOpen) mainRef.current?.scrollIntoView({ block: "start" });
+              setPreviewOpen((o) => !o);
+            }}
+          >
+            {previewOpen ? "Előnézet ✕" : "Előnézet"}
+          </button>
+          <button type="button" className="btn-a primary" onClick={publish} disabled={publishing || !dirty}>
+            {publishing ? "Küldés…" : "Közzététel"}
+          </button>
         </div>
       </div>
     </div>

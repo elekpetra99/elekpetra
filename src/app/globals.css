@@ -499,24 +499,24 @@ section {
   .section-alt > div { padding: 0 2rem; }
 }
 
-/* Gold double rule opening every section heading (64px) — 48px and centred
-   over the centred section headings. */
-main h2::before {
+/* Gold double rule FLANKING every section heading: one double line left, one
+   right, sharing the row with the heading text (flex: 1 each side, never
+   narrower than 1.25rem). Fits from 390px up, same on desktop. */
+main h2 {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.6vw, 1.5rem);
+  width: 100%;
+}
+
+main h2::before,
+main h2::after {
   content: "";
-  display: block;
-  width: 64px;
+  flex: 1 1 0;
+  min-width: 1.25rem;
   height: 4px;
   border-top: 1px solid var(--burgundy);
   border-bottom: 1px solid var(--burgundy);
-  margin-bottom: 1rem;
-}
-
-.repertoire-grid h2::before,
-.media-content h2::before,
-.contact-info h2::before {
-  width: 48px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 h2 {
