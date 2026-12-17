@@ -17,6 +17,7 @@ import {
   type Lang,
   type ResolvedSite,
 } from "@/lib/content";
+import { themeToCssVars, type Theme } from "@/lib/theme";
 
 const LanguageContext = createContext<{
   t: ResolvedSite;
@@ -70,6 +71,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     url.searchParams.set("lang", newLang);
     window.history.replaceState({}, "", url.toString());
   };
+
+  // Theme (palette + font roles) → CSS custom properties on <html>. The
+  // published values are already emitted by the server layout; this re-applies
+  // them for the admin's ?draft=1 preview without a rebuild.
+  useEffect(() => {
+    const vars = themeToCssVars(content.theme as Theme);
+    for (const [name, value] of Object.entries(vars)) {
+      document.documentElement.style.setProperty(name, value);
+    }
+  }, [content.theme]);
 
   const t = useMemo(() => resolveSite(content.site, lang), [content.site, lang]);
   return (

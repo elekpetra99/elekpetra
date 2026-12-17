@@ -12,6 +12,7 @@
   
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Crimson Pro', Georgia, serif;
+  --font-ui: var(--font-body); /* set from content/theme.json inline on <html> */
   
   --content-width: min(90vw, 1100px);
   /* Vertical rhythm: three stops, used in order and nowhere else.
@@ -145,6 +146,7 @@ nav {
 }
 
 .nav-links a {
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -168,7 +170,7 @@ nav {
 .lang-switch button {
   background: none;
   border: none;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -190,7 +192,7 @@ nav {
   display: block;
   background: none;
   border: 1px solid var(--stone);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -329,7 +331,7 @@ h1 .accent { color: var(--burgundy); }
   display: inline-flex;
   align-items: center;
   padding: 0.9rem 1.75rem;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -997,7 +999,7 @@ p {
   width: 100%;
   background: var(--cream);
   border: 1px solid var(--stone);
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   color: var(--near-black);
   transition: border-color 0.2s ease;
 }

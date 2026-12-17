@@ -11,11 +11,13 @@ import {
   VideosSection,
   type Mutate,
 } from "./sections";
+import { StyleSection } from "./style-section";
 
-type SectionKey = "site" | "about" | "masterclasses" | "gallery" | "videos" | "articles";
+type SectionKey = "site" | "style" | "about" | "masterclasses" | "gallery" | "videos" | "articles";
 
 const SECTIONS: { key: SectionKey; label: string; desc: string }[] = [
   { key: "site", label: "Általános", desc: "Navigáció, nyitóképernyő, szekciócímek, kapcsolat, lábléc." },
+  { key: "style", label: "Stílus", desc: "Színek és betűtípusok — az egész oldal megjelenése." },
   { key: "about", label: "Rólam", desc: "Bemutatkozás, tanulmányok, együttműködések, versenyek." },
   { key: "masterclasses", label: "Mesterkurzusok", desc: "A kurzusok listája, évente visszafelé." },
   { key: "gallery", label: "Média", desc: "A galéria feliratai, alt szövegei és kivágásai." },
@@ -330,7 +332,7 @@ export default function AdminPage() {
           <ul className="rail-list">
             {SECTIONS.map((section, index) => {
               const count = sectionCount(content, section.key);
-              const missing = missingEn(content[section.key]);
+              const missing = missingEn(section.key === "style" ? content.theme : content[section.key]);
               return (
                 <li key={section.key}>
                   <button
@@ -388,6 +390,7 @@ export default function AdminPage() {
           </div>
 
           {active === "site" && <SiteSection c={content} mutate={mutate} />}
+          {active === "style" && <StyleSection c={content} mutate={mutate} />}
           {active === "about" && <AboutSection c={content} mutate={mutate} />}
           {active === "masterclasses" && <MasterclassesSection c={content} mutate={mutate} />}
           {active === "gallery" && <GallerySection c={content} mutate={mutate} />}

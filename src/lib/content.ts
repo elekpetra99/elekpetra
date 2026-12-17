@@ -13,6 +13,7 @@ import masterclassesJson from "@content/masterclasses.json";
 import galleryJson from "@content/gallery.json";
 import videosJson from "@content/videos.json";
 import articlesJson from "@content/articles.json";
+import themeJson from "@content/theme.json";
 
 export type Lang = "hu" | "en";
 
@@ -32,6 +33,7 @@ export type ContentBundle = {
   gallery: typeof galleryJson;
   videos: typeof videosJson;
   articles: typeof articlesJson;
+  theme: typeof themeJson;
 };
 
 export const baseContent: ContentBundle = {
@@ -41,6 +43,7 @@ export const baseContent: ContentBundle = {
   gallery: galleryJson,
   videos: videosJson,
   articles: articlesJson,
+  theme: themeJson,
 };
 
 /** The resolved strings the components consume, one language at a time. */
@@ -118,6 +121,7 @@ export function mergeContent(base: ContentBundle, draft: unknown): ContentBundle
     gallery: take("gallery"),
     videos: take("videos"),
     articles: take("articles"),
+    theme: take("theme"),
   };
 }
 

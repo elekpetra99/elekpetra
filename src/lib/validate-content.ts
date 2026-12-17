@@ -6,6 +6,7 @@
 // Templates come from the committed content itself — one source of truth.
 
 import { baseContent, type ContentBundle } from "@/lib/content";
+import { COLOR_TOKENS, FONT_ROLES, HEX, isFontId } from "@/lib/theme";
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -54,6 +55,17 @@ export function validateContent(raw: unknown): string | null {
   if (shapeProblem) return shapeProblem;
 
   const content = raw as ContentBundle;
+
+  for (const token of COLOR_TOKENS) {
+    if (!HEX.test(content.theme.colors[token.key])) {
+      return `stílus: a(z) „${token.label}” szín nem érvényes (#rrggbb alak kell)`;
+    }
+  }
+  for (const role of FONT_ROLES) {
+    if (!isFontId(content.theme.fonts[role.key])) {
+      return `stílus: a(z) „${role.label}” betűtípus nem választható`;
+    }
+  }
 
   for (const [i, photo] of content.gallery.items.entries()) {
     for (const axis of ["x", "y"] as const) {

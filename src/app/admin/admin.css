@@ -300,6 +300,41 @@
 .upload-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1rem; }
 .upload-row .hint { flex-basis: 100%; margin: 0; }
 
+/* Style section: theme sample, colour grid, font options */
+.theme-sample { border: 1px solid var(--a-line); max-width: 560px; }
+.theme-sample-bar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.6rem 1.1rem; }
+.theme-sample-nav { font-size: 0.68rem; letter-spacing: 0.14em; color: #6b6259; }
+.theme-sample-chip { font-size: 0.68rem; letter-spacing: 0.1em; padding: 0.25rem 0.6rem; margin-left: auto; }
+.color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.65rem 1.25rem; }
+.color-field { display: flex; align-items: flex-start; gap: 0.65rem; }
+.color-field input[type="color"] {
+  width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--a-line);
+  background: none; cursor: pointer; flex: 0 0 auto;
+}
+.color-meta { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; flex: 1; }
+.color-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-soft); }
+.color-field .color-hex { width: 7.2rem; padding: 0.2rem 0.4rem; font-size: 1rem; }
+.color-note { font-size: 0.72rem; color: var(--a-soft); }
+.contrast-list { margin-top: 1.1rem; border-top: 1px solid var(--a-line); }
+.contrast-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--a-line); font-size: 0.85rem; }
+.contrast-swatch { font-size: 0.7rem; padding: 0.15rem 0.4rem; border: 1px solid var(--a-line); }
+.contrast-label { flex: 1; min-width: 0; }
+.contrast-ratio { font-variant-numeric: tabular-nums; color: var(--a-soft); white-space: nowrap; }
+.contrast-row.warn .contrast-ratio { color: var(--burgundy); }
+.contrast-row.ok .contrast-ratio { color: #35502f; }
+.font-role { border: 0; margin: 0 0 1.4rem; }
+.font-role legend { padding: 0; margin-bottom: 0.4rem; font-family: var(--font-display); font-size: 1.1rem; }
+.font-role legend span { font-family: var(--font-body); font-size: 0.8rem; color: var(--a-soft); margin-left: 0.4rem; }
+.font-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.5rem; }
+.font-option {
+  display: flex; flex-direction: column; gap: 0.1rem; cursor: pointer;
+  border: 1px solid var(--a-line); padding: 0.45rem 0.6rem 0.5rem; background: #fffdfa;
+}
+.font-option input[type="radio"] { accent-color: var(--burgundy); margin: 0 0 0.1rem; width: 1rem; height: 1rem; }
+.font-option.active { border-color: var(--burgundy); box-shadow: inset 0 0 0 1px var(--burgundy); background: #fff; }
+.font-option-name { font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-soft); }
+.font-option-sample { font-size: 1.15rem; line-height: 1.25; }
+
 /* Buttons */
 .btn-a {
   font-family: var(--font-body);

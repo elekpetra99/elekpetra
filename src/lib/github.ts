@@ -161,6 +161,7 @@ const FILES: { key: keyof ContentBundle; path: string }[] = [
   { key: "gallery", path: "content/gallery.json" },
   { key: "videos", path: "content/videos.json" },
   { key: "articles", path: "content/articles.json" },
+  { key: "theme", path: "content/theme.json" },
 ];
 
 const serialize = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
