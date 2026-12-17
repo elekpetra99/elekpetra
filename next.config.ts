@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 // them without revalidating on every visit. Swap rule: always bump ?v= when
 // changing image content.
 const nextConfig: NextConfig = {
+  // sharp is a native module used by the admin upload route; keep it out of the
+  // server bundle so Vercel traces the real binary.
+  serverExternalPackages: ["sharp"],
   async headers() {
     return [
       {

@@ -5,7 +5,11 @@
 const encoder = new TextEncoder();
 
 export const SESSION_COOKIE = "petra_admin";
-export const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+// "Never expire" for the author: 400 days is the maximum cookie lifetime
+// browsers will honour (Chrome caps at 400 days), so this is as close to
+// permanent as a cookie gets. Signing out ends it earlier; rotating
+// ADMIN_SESSION_SECRET kills every session at once.
+export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 400;
 
 const toB64url = (bytes: ArrayBuffer | Uint8Array): string => {
   const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);

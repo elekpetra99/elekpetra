@@ -283,14 +283,22 @@
 .row-tools .danger { color: var(--burgundy); }
 .row-tools .danger:hover { border-color: var(--burgundy); }
 
-/* Photo row */
-.photo-row { display: grid; grid-template-columns: 128px minmax(0,1fr); gap: 1rem; align-items: start; }
-.photo-thumb { width: 128px; aspect-ratio: 4/3; object-fit: cover; background: var(--stone); display: block; }
-.focus-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; align-items: center; }
-.focus-item { display: flex; align-items: center; gap: 0.5rem; }
+/* Photo row: preview + crop sliders sit together in the left column so they
+   read as one control; the text fields go next to them on desktop and below
+   on mobile. */
+.photo-row { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.photo-col { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.photo-fields { min-width: 0; }
+.crop-preview { aspect-ratio: 4/3; overflow: hidden; background: var(--stone); }
+.crop-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.focus-row { display: flex; flex-direction: column; gap: 0.35rem; }
+.focus-item { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) 3.6rem; align-items: center; gap: 0.4rem; }
 .focus-item label { font-size: 0.75rem; color: var(--a-soft); letter-spacing: 0.06em; text-transform: uppercase; }
-.focus-item input[type="number"] { width: 4.5rem; }
-.focus-item input[type="range"] { width: 9rem; accent-color: var(--burgundy); }
+.focus-item input[type="range"] { width: 100%; accent-color: var(--burgundy); }
+.focus-item input[type="number"] { width: 100%; }
+.handle-space { display: inline-block; width: 1.1rem; height: 1rem; }
+.upload-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.upload-row .hint { flex-basis: 100%; margin: 0; }
 
 /* Buttons */
 .btn-a {
@@ -454,7 +462,7 @@
   .pair { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1.75rem minmax(0, 1fr) auto; }
   .photo-row { grid-template-columns: 1fr; }
-  .photo-thumb { width: 100%; max-width: 220px; }
+  .photo-col { max-width: 100%; }
   .rail-only { display: none; }
   .mobile-only { display: block; }
   .mobile-only .publish { border-top: 1px solid var(--a-line); padding-left: 0; padding-right: 0; }

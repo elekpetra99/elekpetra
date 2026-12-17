@@ -1,7 +1,24 @@
 "use client";
 
-import { useState, type DragEvent, type ReactNode } from "react";
+import { useEffect, useState, type DragEvent, type ReactNode } from "react";
 import type { Loc } from "@/lib/content";
+
+/**
+ * Drag-to-reorder is a pointer-fine, wide-screen convenience. On touch screens
+ * a drag competes with scrolling and long-press selection, so there the ↑/↓
+ * buttons are the way to move a row — the handle is not rendered at all.
+ */
+function useCanDrag() {
+  const [canDrag, setCanDrag] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 861px) and (pointer: fine)");
+    const update = () => setCanDrag(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return canDrag;
+}
 
 /** Immutable array move, used by both drag and the up/down buttons. */
 export const move = <T,>(arr: T[], from: number, to: number): T[] => {
@@ -53,25 +70,30 @@ export function Row({
   onRemove: (index: number) => void;
   children: ReactNode;
 }) {
+  const canDrag = useCanDrag();
   return (
     <div
       className="row"
-      data-dragging={sortable.dragging === index ? "true" : undefined}
-      onDragOver={(e) => e.preventDefault()}
-      onDragEnter={sortable.onRowDragEnter(index)}
+      data-dragging={canDrag && sortable.dragging === index ? "true" : undefined}
+      onDragOver={canDrag ? (e) => e.preventDefault() : undefined}
+      onDragEnter={canDrag ? sortable.onRowDragEnter(index) : undefined}
     >
       <div className="row-rail">
-        <button
-          type="button"
-          className="handle"
-          draggable
-          onDragStart={sortable.onHandleDragStart(index)}
-          onDragEnd={sortable.onDragEnd}
-          aria-label={`${label}: áthelyezés húzással`}
-          title="Húzd a sor áthelyezéséhez"
-        >
-          ⠿
-        </button>
+        {canDrag ? (
+          <button
+            type="button"
+            className="handle"
+            draggable
+            onDragStart={sortable.onHandleDragStart(index)}
+            onDragEnd={sortable.onDragEnd}
+            aria-label={`${label}: áthelyezés húzással`}
+            title="Húzd a sor áthelyezéséhez"
+          >
+            ⠿
+          </button>
+        ) : (
+          <span className="handle-space" aria-hidden="true" />
+        )}
         <span className="row-index">{String(index + 1).padStart(2, "0")}</span>
       </div>
 

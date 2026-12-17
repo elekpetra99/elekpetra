@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useRef, useState } from "react";
 import type { ContentBundle, Loc } from "@/lib/content";
 import { AddRow, Group, LocField, Row, TextField, move, useSortable } from "./fields";
 
@@ -397,21 +397,129 @@ function FocusFields({
   );
 }
 
+/** Live crop preview: the same 4:3 box and object-position the public grid uses. */
+function CropPreview({ src, x, y }: { src: string; x: number; y: number }) {
+  return (
+    <div className="crop-preview" aria-hidden="true">
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" draggable={false} style={{ objectPosition: `${x}% ${y}%` }} />
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Downscale in the browser before upload: keeps the request far under the
+ * serverless 4.5 MB body limit while staying ≥1600px for the largest variant.
+ */
+async function downscaleForUpload(file: File, maxEdge = 1600): Promise<Blob> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+  const width = Math.round(bitmap.width * scale);
+  const height = Math.round(bitmap.height * scale);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("canvas unavailable");
+  ctx.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  return await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error("toBlob failed"))),
+      "image/jpeg",
+      0.9
+    );
+  });
+}
+
 export function GallerySection({ c, mutate }: Props) {
   const items = c.gallery.items;
   const sort = useSortable((from, to) =>
     mutate((d) => { d.gallery.items = move(d.gallery.items, from, to); })
   );
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadMsg, setUploadMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+
+  async function handleFiles(fileList: FileList | null) {
+    if (!fileList || fileList.length === 0) return;
+    setUploading(true);
+    setUploadMsg(null);
+    const errors: string[] = [];
+    let added = 0;
+
+    for (const file of Array.from(fileList)) {
+      try {
+        const blob = await downscaleForUpload(file);
+        const body = new FormData();
+        body.append("file", blob, "foto.jpg");
+        const response = await fetch("/api/admin/upload", { method: "POST", body });
+        const payload = await response.json().catch(() => null);
+        if (!response.ok || !payload?.ok) {
+          errors.push(payload?.message ?? "A feltöltés nem sikerült.");
+          continue;
+        }
+        mutate((d) => {
+          d.gallery.items.push({
+            id: payload.id,
+            src: payload.src,
+            base: payload.base,
+            caption: { hu: "", en: "" },
+            alt: { hu: "", en: "" },
+            focus: { x: 50, y: 50 },
+          });
+        });
+        added += 1;
+      } catch {
+        errors.push(`„${file.name}” feldolgozása nem sikerült.`);
+      }
+    }
+
+    setUploading(false);
+    if (errors.length > 0) {
+      setUploadMsg({ kind: "err", text: errors.join(" ") });
+    } else if (added > 0) {
+      setUploadMsg({
+        kind: "ok",
+        text: `${added} fotó feltöltve. Írd be a feliratot, állítsd be a kivágást, majd nyomd meg a Közzétételt.`,
+      });
+    }
+    if (inputRef.current) inputRef.current.value = "";
+  }
 
   return (
-    <Group
-      title="Galéria"
-      note={`${items.length} fotó`}
-    >
-      <p className="hint" style={{ marginBottom: "1rem" }}>
-        A fotó cseréje és az új feltöltés a következő szeletben jön. Itt a felirat, az alt szöveg és a
-        kivágás állítható — a kivágás a rácsban látszik, a nagyítás nem.
-      </p>
+    <Group title="Galéria" note={`${items.length} fotó`}>
+      <div className="upload-row">
+        <button
+          type="button"
+          className="btn-a"
+          onClick={() => inputRef.current?.click()}
+          disabled={uploading}
+        >
+          {uploading ? "Feltöltés…" : "Fotó feltöltése"}
+        </button>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          hidden
+          onChange={(event) => handleFiles(event.target.files)}
+        />
+        <p className="hint">
+          JPEG, PNG vagy WebP. A feltöltés a képet azonnal a repóba menti (480 / 900 / 1350 méret,
+          AVIF + WebP), az oldalra a Közzététellel kerül fel. Törlés: a sor × gombja, majd
+          Közzététel — a képfájlok is törlődnek a repóból.
+        </p>
+      </div>
+      {uploadMsg && (
+        <p className={uploadMsg.kind === "err" ? "msg err" : "msg ok"} role="status">
+          {uploadMsg.text}
+        </p>
+      )}
+
       <div className="rows">
         {items.map((img, i) => (
           <Row
@@ -426,9 +534,15 @@ export function GallerySection({ c, mutate }: Props) {
             onRemove={(index) => mutate((d) => { d.gallery.items.splice(index, 1); })}
           >
             <div className="photo-row">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="photo-thumb" src={img.src} alt="" />
-              <div>
+              <div className="photo-col">
+                <CropPreview src={img.src} x={img.focus.x} y={img.focus.y} />
+                <FocusFields
+                  x={img.focus.x}
+                  y={img.focus.y}
+                  onChange={(next) => mutate((d) => { d.gallery.items[i].focus = next; })}
+                />
+              </div>
+              <div className="photo-fields">
                 <LocField
                   label="Felirat"
                   value={img.caption}
@@ -442,13 +556,6 @@ export function GallerySection({ c, mutate }: Props) {
                   max={120}
                   onChange={upd(mutate, (d) => d.gallery.items[i].alt)}
                   hint="Képernyőolvasóknak és a keresőnek. Ha üres, a feliratot használja."
-                />
-                <FocusFields
-                  x={img.focus.x}
-                  y={img.focus.y}
-                  onChange={(next) =>
-                    mutate((d) => { d.gallery.items[i].focus = next; })
-                  }
                 />
               </div>
             </div>
