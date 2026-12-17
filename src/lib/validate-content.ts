@@ -82,6 +82,12 @@ export function validateContent(raw: unknown): string | null {
   if (!portrait.src.startsWith("/portrait.jpg") || !portrait.base.startsWith("/opt/portrait")) {
     return "fő kép: az útvonal /portrait.jpg és /opt/portrait legyen";
   }
+  for (const axis of ["x", "y"] as const) {
+    const n = portrait.focus[axis];
+    if (!Number.isFinite(n) || n < 0 || n > 100) {
+      return `fő kép: a kivágás ${axis.toUpperCase()} értéke 0 és 100 között legyen`;
+    }
+  }
 
   for (const [i, photo] of content.gallery.items.entries()) {
     for (const axis of ["x", "y"] as const) {

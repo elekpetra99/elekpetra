@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ContentBundle, Loc } from "@/lib/content";
 import { AddRow, Group, LocField, Row, TextField, move, useSortable } from "./fields";
 import { downscaleForUpload, uploadImage } from "./client-image";
@@ -32,13 +32,24 @@ const yearFieldProps = {
 
 function HeroImageField({ c, mutate }: Props) {
   const portrait = c.site.hero.portrait;
+  const focus = portrait.focus ?? { x: 50, y: 50 };
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  // Object URL of the just-picked file: the preview shows the selected photo
+  // immediately, while the repo copy only goes live after the next build.
+  const [localPreview, setLocalPreview] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (localPreview) URL.revokeObjectURL(localPreview);
+    };
+  }, [localPreview]);
 
   async function handleFile(fileList: FileList | null) {
     const file = fileList?.[0];
     if (!file) return;
+    setLocalPreview(URL.createObjectURL(file));
     setUploading(true);
     setMsg(null);
     try {
@@ -50,11 +61,12 @@ function HeroImageField({ c, mutate }: Props) {
           base: result.base,
           width: result.width,
           height: result.height,
+          focus: { x: 50, y: 50 },
         };
       });
       setMsg({
         kind: "ok",
-        text: "A fő kép cserélve. Nyomd meg a Közzétételt — az oldal kb. egy perc múlva mutatja az új képet.",
+        text: "A fő kép cserélve — az előnézet a most választott képet mutatja. Nyomd meg a Közzétételt, és kb. egy perc múlva az oldalon is ez a kép lesz.",
       });
     } catch (error) {
       setMsg({
@@ -69,10 +81,22 @@ function HeroImageField({ c, mutate }: Props) {
 
   return (
     <div className="hero-upload">
-      <div className="hero-preview">
-        {/* same 3:4 crop as the desktop hero */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={portrait.src} alt="" draggable={false} />
+      <div className="hero-upload-col">
+        <div className="hero-preview">
+          {/* 3:4 crop, same object-position rule as the desktop hero */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={localPreview ?? portrait.src}
+            alt=""
+            draggable={false}
+            style={{ objectPosition: `${focus.x}% ${focus.y}%` }}
+          />
+        </div>
+        <FocusFields
+          x={focus.x}
+          y={focus.y}
+          onChange={(next) => mutate((d) => { d.site.hero.portrait.focus = next; })}
+        />
       </div>
       <div className="hero-upload-meta">
         <button
@@ -91,10 +115,10 @@ function HeroImageField({ c, mutate }: Props) {
           onChange={(event) => handleFile(event.target.files)}
         />
         <p className="hint">
-          JPEG, PNG vagy WebP. A kép a nyitóképernyő portréja (3:4 kivágás, a felső részére igazítva).
-          A feltöltés azonnal a repóba menti a fájlokat (480 / 900 / 1350 méret, AVIF + WebP); a
-          nyilvános oldalra a Közzététellel kerül fel. Jelenlegi méret: {portrait.width}×{portrait.height}
-          px.
+          JPEG, PNG vagy WebP. A nyitóképernyő 3:4 arányú portréja; a kivágás a bal oldali előnézetben
+          állítható (X / Y), és a nagy képen is ugyanaz lesz. A feltöltés a fájlokat azonnal a repóba
+          menti (480 / 900 / 1350 méret, AVIF + WebP), az oldalra a Közzététellel kerül fel. Jelenlegi
+          méret: {portrait.width}×{portrait.height} px.
         </p>
         {msg && (
           <p className={msg.kind === "err" ? "msg err" : "msg ok"} role="status">
@@ -500,6 +524,9 @@ export function GallerySection({ c, mutate }: Props) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  // Local object URLs for freshly uploaded photos: previews show the selected
+  // image immediately instead of waiting ~1 min for the deploy.
+  const [localPreviews, setLocalPreviews] = useState<Record<string, string>>({});
 
   async function handleFiles(fileList: FileList | null) {
     if (!fileList || fileList.length === 0) return;
@@ -519,6 +546,7 @@ export function GallerySection({ c, mutate }: Props) {
           errors.push(payload?.message ?? "A feltöltés nem sikerült.");
           continue;
         }
+        setLocalPreviews((prev) => ({ ...prev, [payload.id]: URL.createObjectURL(blob) }));
         mutate((d) => {
           d.gallery.items.push({
             id: payload.id,
@@ -593,7 +621,7 @@ export function GallerySection({ c, mutate }: Props) {
           >
             <div className="photo-row">
               <div className="photo-col">
-                <CropPreview src={img.src} x={img.focus.x} y={img.focus.y} />
+                <CropPreview src={localPreviews[img.id] ?? img.src} x={img.focus.x} y={img.focus.y} />
                 <FocusFields
                   x={img.focus.x}
                   y={img.focus.y}

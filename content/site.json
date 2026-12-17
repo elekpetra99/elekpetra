@@ -46,7 +46,11 @@
       "src": "/portrait.jpg?v=d6acd21a",
       "base": "/opt/portrait",
       "width": 1204,
-      "height": 1600
+      "height": 1600,
+      "focus": {
+        "x": 50,
+        "y": 50
+      }
     }
   },
   "about": {

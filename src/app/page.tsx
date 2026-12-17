@@ -16,8 +16,15 @@ const WIDTHS = [480, 900, 1350];
 function HeroContent() {
   const { t, lang, content } = useLanguage();
   const portrait = content.site.hero.portrait;
+  const focus = portrait.focus ?? { x: 50, y: 50 };
+  const focusSet = focus.x !== 50 || focus.y !== 50;
   const srcSet = (ext: string) =>
     WIDTHS.map((w) => `${portrait.base}-${w}.${ext} ${w}w`).join(", ");
+  const heroVars = {
+    "--hero-x": `${focus.x}%`,
+    "--hero-y": `${focus.y}%`,
+    ...(focusSet ? { "--hero-y-mobile": `${focus.y}%` } : {}),
+  } as React.CSSProperties;
 
   return (
     <section id="hero" tabIndex={-1} aria-label={lang === "en" ? "Intro" : "Bemutatkozás"}>
@@ -41,6 +48,7 @@ function HeroContent() {
               width={portrait.width}
               height={portrait.height}
               fetchPriority="high"
+              style={heroVars}
             />
           </picture>
         </div>

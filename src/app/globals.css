@@ -254,7 +254,10 @@ nav {
   height: 100%;
   max-height: 50dvh;
   object-fit: cover;
-  object-position: top center;
+  /* Focus comes from content/site.json → hero.portrait.focus as --hero-x /
+     --hero-y. Until a focus is set (default 50/50) mobile keeps its top
+     anchor, exactly as before; once set, it applies at every width. */
+  object-position: var(--hero-x, 50%) var(--hero-y-mobile, 0%);
   display: block;
 }
 
@@ -263,7 +266,7 @@ nav {
     max-height: none;
     aspect-ratio: 3/4;
     object-fit: cover;
-    object-position: center;
+    object-position: var(--hero-x, 50%) var(--hero-y, 50%);
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
   }
 }
