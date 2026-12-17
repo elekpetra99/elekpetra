@@ -41,6 +41,12 @@
     "ctaContact": {
       "hu": "Kapcsolat",
       "en": "Get in Touch"
+    },
+    "portrait": {
+      "src": "/portrait.jpg?v=4",
+      "base": "/opt/portrait",
+      "width": 1067,
+      "height": 1600
     }
   },
   "about": {

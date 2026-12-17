@@ -11,8 +11,13 @@ import { Articles } from "@/components/Articles";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
+const WIDTHS = [480, 900, 1350];
+
 function HeroContent() {
-  const { t, lang } = useLanguage();
+  const { t, lang, content } = useLanguage();
+  const portrait = content.site.hero.portrait;
+  const srcSet = (ext: string) =>
+    WIDTHS.map((w) => `${portrait.base}-${w}.${ext} ${w}w`).join(", ");
 
   return (
     <section id="hero" tabIndex={-1} aria-label={lang === "en" ? "Intro" : "Bemutatkozás"}>
@@ -22,19 +27,19 @@ function HeroContent() {
           <picture>
             <source
               type="image/avif"
-              srcSet="/opt/portrait-480.avif 480w, /opt/portrait-900.avif 900w, /opt/portrait-1350.avif 1350w"
+              srcSet={srcSet("avif")}
               sizes="(min-width: 900px) 46vw, 100vw"
             />
             <source
               type="image/webp"
-              srcSet="/opt/portrait-480.webp 480w, /opt/portrait-900.webp 900w, /opt/portrait-1350.webp 1350w"
+              srcSet={srcSet("webp")}
               sizes="(min-width: 900px) 46vw, 100vw"
             />
-            <img 
-              src="/portrait.jpg?v=4" 
-              alt="Elek Petra" 
-              width={1067}
-              height={1600}
+            <img
+              src={portrait.src}
+              alt="Elek Petra"
+              width={portrait.width}
+              height={portrait.height}
               fetchPriority="high"
             />
           </picture>

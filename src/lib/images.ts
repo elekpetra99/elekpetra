@@ -11,7 +11,14 @@ import type { FileToCommit } from "@/lib/github";
 export const IMAGE_WIDTHS = [480, 900, 1350] as const;
 const MAX_EDGE = 1600;
 
-export async function buildImageSet(input: Buffer, id: string): Promise<FileToCommit[]> {
+export type ImageSet = {
+  files: FileToCommit[];
+  /** Dimensions of the resized original — drives the <img width/height> for CLS. */
+  width: number;
+  height: number;
+};
+
+export async function buildImageSet(input: Buffer, id: string): Promise<ImageSet> {
   const original = await sharp(input)
     .rotate()
     .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: "inside", withoutEnlargement: true })
@@ -36,5 +43,9 @@ export async function buildImageSet(input: Buffer, id: string): Promise<FileToCo
     ];
   });
 
-  return [...files, ...(await Promise.all(variantJobs))];
+  return {
+    files: [...files, ...(await Promise.all(variantJobs))],
+    width: (await sharp(original).metadata()).width ?? 0,
+    height: (await sharp(original).metadata()).height ?? 0,
+  };
 }

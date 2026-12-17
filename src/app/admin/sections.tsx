@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import type { ContentBundle, Loc } from "@/lib/content";
 import { AddRow, Group, LocField, Row, TextField, move, useSortable } from "./fields";
+import { downscaleForUpload, uploadImage } from "./client-image";
 
 export type Mutate = (fn: (draft: ContentBundle) => void) => void;
 type Props = { c: ContentBundle; mutate: Mutate };
@@ -27,11 +28,93 @@ const yearFieldProps = {
 
 /* ------------------------------------------------------------------ site -- */
 
+/* ------------------------------------------------------------ hero image -- */
+
+function HeroImageField({ c, mutate }: Props) {
+  const portrait = c.site.hero.portrait;
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+
+  async function handleFile(fileList: FileList | null) {
+    const file = fileList?.[0];
+    if (!file) return;
+    setUploading(true);
+    setMsg(null);
+    try {
+      const blob = await downscaleForUpload(file);
+      const result = await uploadImage(blob, "portrait");
+      mutate((d) => {
+        d.site.hero.portrait = {
+          src: result.src,
+          base: result.base,
+          width: result.width,
+          height: result.height,
+        };
+      });
+      setMsg({
+        kind: "ok",
+        text: "A fő kép cserélve. Nyomd meg a Közzétételt — az oldal kb. egy perc múlva mutatja az új képet.",
+      });
+    } catch (error) {
+      setMsg({
+        kind: "err",
+        text: error instanceof Error ? error.message : "A feltöltés nem sikerült.",
+      });
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
+  return (
+    <div className="hero-upload">
+      <div className="hero-preview">
+        {/* same 3:4 crop as the desktop hero */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={portrait.src} alt="" draggable={false} />
+      </div>
+      <div className="hero-upload-meta">
+        <button
+          type="button"
+          className="btn-a"
+          onClick={() => inputRef.current?.click()}
+          disabled={uploading}
+        >
+          {uploading ? "Feltöltés…" : "Fő kép cseréje"}
+        </button>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          hidden
+          onChange={(event) => handleFile(event.target.files)}
+        />
+        <p className="hint">
+          JPEG, PNG vagy WebP. A kép a nyitóképernyő portréja (3:4 kivágás, a felső részére igazítva).
+          A feltöltés azonnal a repóba menti a fájlokat (480 / 900 / 1350 méret, AVIF + WebP); a
+          nyilvános oldalra a Közzététellel kerül fel. Jelenlegi méret: {portrait.width}×{portrait.height}
+          px.
+        </p>
+        {msg && (
+          <p className={msg.kind === "err" ? "msg err" : "msg ok"} role="status">
+            {msg.text}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function SiteSection({ c, mutate }: Props) {
   const s = c.site;
 
   return (
     <>
+      <Group title="Fő kép" note="A nyitóképernyő portréja">
+        <HeroImageField c={c} mutate={mutate} />
+      </Group>
+
       <Group title="Fejléc és navigáció" note="A menüpontok sorrendje rögzített">
         <LocField label="Rólam" value={s.nav.about} max={18} hardCap onChange={upd(mutate, (d) => d.site.nav.about)} />
         <LocField label="Mesterkurzusok" value={s.nav.masterclasses} max={18} hardCap onChange={upd(mutate, (d) => d.site.nav.masterclasses)} />
@@ -407,31 +490,6 @@ function CropPreview({ src, x, y }: { src: string; x: number; y: number }) {
       ) : null}
     </div>
   );
-}
-
-/**
- * Downscale in the browser before upload: keeps the request far under the
- * serverless 4.5 MB body limit while staying ≥1600px for the largest variant.
- */
-async function downscaleForUpload(file: File, maxEdge = 1600): Promise<Blob> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
-  const width = Math.round(bitmap.width * scale);
-  const height = Math.round(bitmap.height * scale);
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("canvas unavailable");
-  ctx.drawImage(bitmap, 0, 0, width, height);
-  bitmap.close();
-  return await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error("toBlob failed"))),
-      "image/jpeg",
-      0.9
-    );
-  });
 }
 
 export function GallerySection({ c, mutate }: Props) {

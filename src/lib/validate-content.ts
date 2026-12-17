@@ -67,6 +67,22 @@ export function validateContent(raw: unknown): string | null {
     }
   }
 
+  // Hero portrait: sane dimensions and site-relative paths only.
+  const portrait = content.site.hero.portrait;
+  if (
+    !Number.isFinite(portrait.width) ||
+    !Number.isFinite(portrait.height) ||
+    portrait.width < 200 ||
+    portrait.height < 200 ||
+    portrait.width > 8000 ||
+    portrait.height > 8000
+  ) {
+    return "fő kép: a méret érvénytelen";
+  }
+  if (!portrait.src.startsWith("/portrait.jpg") || !portrait.base.startsWith("/opt/portrait")) {
+    return "fő kép: az útvonal /portrait.jpg és /opt/portrait legyen";
+  }
+
   for (const [i, photo] of content.gallery.items.entries()) {
     for (const axis of ["x", "y"] as const) {
       const n = photo.focus[axis];

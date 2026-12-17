@@ -1,11 +1,17 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { commitFiles, GitHubError, nextGalleryId } from "@/lib/github";
 import { buildImageSet } from "@/lib/images";
 
 // Upload a photo from the device: validates, builds the optimised variants,
-// and lands them on main in one commit. content/gallery.json is NOT touched
-// here — the editor adds the item to its draft and the Publish button commits
-// the JSON; until then the files sit in the repo unused (harmless).
+// and lands them on main in one commit.
+//
+// `slot=gallery` (default): new gallery item — next gallery-NN id; the editor
+// adds the item to its draft and Publish commits the JSON (until then the
+// files sit in the repo unused — harmless).
+// `slot=portrait`: replaces the hero portrait in place — public/portrait.jpg +
+// public/opt/portrait-*; the response carries width/height and a content-hash
+// `?v=` so the browser cache is busted; the editor writes those into the draft.
 
 const MAX_BYTES = 8 * 1024 * 1024;
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -34,20 +40,37 @@ export async function POST(request: Request) {
     return fail("too_large", "A kép túl nagy (legfeljebb 8 MB).", 413);
   }
 
+  const slot = form.get("slot") === "portrait" ? "portrait" : "gallery";
+
   try {
     const input = Buffer.from(await file.arrayBuffer());
-    const id = await nextGalleryId();
+    const id = slot === "portrait" ? "portrait" : await nextGalleryId();
     const set = await buildImageSet(input, id);
-    const commit = await commitFiles(set, [], `Fotó feltöltése az admin felületről (${id})`);
+    const commit = await commitFiles(
+      set.files,
+      [],
+      slot === "portrait"
+        ? "Fő kép cseréje az admin felületről"
+        : `Fotó feltöltése az admin felületről (${id})`
+    );
+
+    // Content-hash version for the portrait (?v=) busts the 30-day image cache.
+    const version =
+      slot === "portrait"
+        ? createHash("sha256").update(input).digest("hex").slice(0, 8)
+        : "1";
 
     return NextResponse.json({
       ok: true,
+      slot,
       id,
-      src: `/${id}.jpg?v=1`,
+      src: `/${id}.jpg?v=${version}`,
       base: `/opt/${id}`,
+      width: set.width,
+      height: set.height,
       commit: commit.sha.slice(0, 7),
       url: commit.url,
-      files: set.map((f) => f.path),
+      files: set.files.map((f) => f.path),
     });
   } catch (error) {
     if (error instanceof GitHubError) {
