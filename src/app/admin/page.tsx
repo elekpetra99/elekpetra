@@ -193,9 +193,11 @@ export default function AdminPage() {
       });
       const payload = await response.json().catch(() => null);
       if (response.ok && payload?.ok) {
-        setMessage({ kind: "ok", text: "Közzétéve. A build körülbelül egy perc alatt fut le." });
+        setMessage({ kind: "ok", text: payload.message });
         window.localStorage.removeItem(DRAFT_KEY);
         setSavedAt(null);
+        setDirty(false);
+        if (!payload.unchanged) setPublished(content);
       } else {
         setMessage({
           kind: "err",
@@ -272,8 +274,8 @@ export default function AdminPage() {
     <div className="publish">
       <h3>Közzététel</h3>
       <p className="publish-note">
-        <b>A közzététel még nincs bekötve.</b> A repóhoz nincs git-link, ezért egy mentés sem indítana
-        buildet. A piszkozat a böngésződben marad.
+        A közzététel egy commitot ír a <b>main</b> ágba; a Vercel Git-linkje körülbelül egy perc
+        alatt élesíti az oldalt. Addig a piszkozat a böngésződben marad.
       </p>
       <div className="publish-links">
         <button type="button" className="btn-a primary" onClick={publish} disabled={publishing}>

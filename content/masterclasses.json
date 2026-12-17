@@ -2,27 +2,54 @@
   "items": [
     {
       "year": "2025",
-      "name": { "hu": "Ewita's Royal Masterclass", "en": "Ewita's Royal Masterclass" },
-      "detail": { "hu": "Eva Katrakova Bodorova", "en": "Eva Katrakova Bodorova" }
+      "name": {
+        "hu": "Ewita's Royal Masterclass",
+        "en": "Ewita's Royal Masterclass"
+      },
+      "detail": {
+        "hu": "Eva Katrakova Bodorova",
+        "en": "Eva Katrakova Bodorova"
+      }
     },
     {
       "year": "2024",
-      "name": { "hu": "Rost Andrea Operaakadémia", "en": "Andrea Rost Opera Academy" },
-      "detail": { "hu": "Die Zauberflöte — Die Königin der Nacht", "en": "Die Zauberflöte — Die Königin der Nacht" }
+      "name": {
+        "hu": "Rost Andrea Operaakadémia",
+        "en": "Andrea Rost Opera Academy"
+      },
+      "detail": {
+        "hu": "Die Zauberflöte — Die Königin der Nacht",
+        "en": "Die Zauberflöte — Die Königin der Nacht"
+      }
     },
     {
       "year": "2024",
-      "name": { "hu": "Alexander Schmalcz kamarazene mesterkurzus", "en": "Alexander Schmalcz chamber music masterclass" },
-      "detail": { "hu": "", "en": "" }
+      "name": {
+        "hu": "Alexander Schmalcz kamarazene mesterkurzus",
+        "en": "Alexander Schmalcz chamber music masterclass"
+      },
+      "detail": {
+        "hu": "",
+        "en": ""
+      }
     },
     {
       "year": "2023",
-      "name": { "hu": "International Chorakademie", "en": "International Choral Academy" },
-      "detail": { "hu": "Rolf Beck", "en": "Rolf Beck" }
+      "name": {
+        "hu": "International Chorakademie",
+        "en": "International Choral Academy"
+      },
+      "detail": {
+        "hu": "Rolf Beck",
+        "en": "Rolf Beck"
+      }
     },
     {
       "year": "2023",
-      "name": { "hu": "Régi Zenei Napok fesztivál és mesterkurzus, Vác", "en": "Early Music Days festival and masterclasses, Vác" },
+      "name": {
+        "hu": "Régi Zenei Napok fesztivál és mesterkurzus, Vác",
+        "en": "Early Music Days festival and masterclasses, Vác"
+      },
       "detail": {
         "hu": "Baráth Emőke ének mesterkurzus és Vashegyi György kamarazene mesterkurzus",
         "en": "Emőke Baráth vocal masterclass and György Vashegyi chamber music masterclass"
@@ -30,7 +57,10 @@
     },
     {
       "year": "2023",
-      "name": { "hu": "A barokk éneklés előadásmódja", "en": "Performance Practice in Baroque Singing" },
+      "name": {
+        "hu": "A barokk éneklés előadásmódja",
+        "en": "Performance Practice in Baroque Singing"
+      },
       "detail": {
         "hu": "Baráth Emőke mesterkurzus (korabarokk olasz zene, LFZE hallgatói számára)",
         "en": "Emőke Baráth masterclass (early Baroque Italian music, Liszt Ferenc Academy of Music)"
@@ -38,7 +68,10 @@
     },
     {
       "year": "2022",
-      "name": { "hu": "A barokk éneklés előadásmódja", "en": "Performance Practice in Baroque Singing" },
+      "name": {
+        "hu": "A barokk éneklés előadásmódja",
+        "en": "Performance Practice in Baroque Singing"
+      },
       "detail": {
         "hu": "Baráth Emőke mesterkurzus (Bach vokális zenéje, LFZE hallgatói számára)",
         "en": "Emőke Baráth masterclass (Bach's vocal music, Liszt Ferenc Academy of Music)"
@@ -46,7 +79,10 @@
     },
     {
       "year": "2022",
-      "name": { "hu": "Crescendo Nyári Akadémia, Tokaj", "en": "Crescendo Summer Academy, Tokaj" },
+      "name": {
+        "hu": "Crescendo Nyári Akadémia, Tokaj",
+        "en": "Crescendo Summer Academy, Tokaj"
+      },
       "detail": {
         "hu": "Constance Fee ének mesterkurzus, opera jelenetek Varga Bencével, dal Szabó Ferenc Jánossal",
         "en": "Constance Fee vocal masterclass, opera scenes with Bence Varga, art song with Ferenc János Szabó"

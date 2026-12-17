@@ -23,29 +23,161 @@
     }
   ],
   "collaborations": [
-    { "year": "2026", "text": { "hu": "Budapest Classic, MÜPA, október", "en": "Budapest Classic, MÜPA, October" } },
-    { "year": "2026", "text": { "hu": "Zemplén Fesztivál, Kvintesszencia Mesteriskola, augusztus", "en": "Zemplén Festival, Kvintesszencia Masterclass, August" } },
-    { "year": "2026", "text": { "hu": "MOL Új-Európa Alapítvány koncertek, július", "en": "MOL New Europe Foundation concerts, July" } },
-    { "year": "2026", "text": { "hu": "MOL Új-Európa Alapítvány koncertek, június", "en": "MOL New Europe Foundation concerts, June" } },
-    { "year": "2026", "text": { "hu": "Döbrönte Zsófi: A varázsfuvola, rendezővizsga, SZFE, április", "en": "Zsófi Döbrönte: The Magic Flute, directing exam, SZFE, April" } },
-    { "year": "2026", "text": { "hu": "Liszt-dal koncert Szabó Eszterrel, április", "en": "Liszt song recital with Eszter Szabó, April" } },
-    { "year": "2026", "text": { "hu": "Kvintesszencia Mesteriskola vizsgakoncert, január", "en": "Kvintesszencia Masterclass exam recital, January" } },
-    { "year": "2025", "text": { "hu": "Rost Andrea Operaakadémia, A varázsfuvola, Nyíregyháza, augusztus", "en": "Andrea Rost Opera Academy, The Magic Flute, Nyíregyháza, August" } },
-    { "year": "2025", "text": { "hu": "Festival Academy: Humperdinck: János és Gretel — Szerep: Álommanó, július", "en": "Festival Academy: Humperdinck: Hansel and Gretel — Role: Dream Fairy, July" } },
-    { "year": "2025", "text": { "hu": "Kvintesszencia Mesteriskola vizsgakoncert, január", "en": "Kvintesszencia Masterclass final concert, January" } },
-    { "year": "2024", "text": { "hu": "Karácsonyi koncert a Kodály Filharmonikusokkal, december", "en": "Christmas concert with the Kodály Philharmonic Orchestra, December" } },
-    { "year": "2024", "text": { "hu": "Zeneakadémia, kamarazene koncert az Ötöshangzat fúvósötössel, november", "en": "Liszt Academy of Music, chamber music concert with the Ötöshangzat wind quintet, November" } },
-    { "year": "2024", "text": { "hu": "Koncertek a Sola Scriptura Teológiai Főiskola ének- és zenekarával, augusztus", "en": "Concerts with the choir and orchestra of Sola Scriptura Theological College, August" } },
-    { "year": "2024", "text": { "hu": "Ördögkatlan Fesztivál, koncert Ádány-Pál Rebeka muzikológus előadásával, július", "en": "Ördögkatlan Festival, concert with musicologist Rebeka Ádány-Pál, July" } },
-    { "year": "2024", "text": { "hu": "Zeneakadémia, MA diplomakoncert az Era Nova kamarazenekarral, április", "en": "Liszt Academy of Music, MA graduation concert with the Era Nova chamber orchestra, April" } },
-    { "year": "2023", "text": { "hu": "Kodály központ, koncert a Pécsi Filharmonikusokkal, november", "en": "Kodály Centre, concert with the Pécs Philharmonic Orchestra, November" } },
-    { "year": "2023", "text": { "hu": "Koncert a Budapesti Vonósokkal, október", "en": "Concert with the Budapest Strings, October" } },
-    { "year": "2023", "text": { "hu": "Ars Sacra Fesztivál, koncert az Era Nova kamarazenekarral, október", "en": "Ars Sacra Festival, concert with the Era Nova Chamber Orchestra, October" } },
-    { "year": "2022", "text": { "hu": "Debreceni Egyetem, kortárs operaelőadás a KorTársulattal, december", "en": "University of Debrecen, contemporary opera with the KorTársulat, December" } }
+    {
+      "year": "2026",
+      "text": {
+        "hu": "Budapest Classic, MÜPA, október",
+        "en": "Budapest Classic, MÜPA, October"
+      }
+    },
+    {
+      "year": "2026",
+      "text": {
+        "hu": "Zemplén Fesztivál, Kvintesszencia Mesteriskola, augusztus",
+        "en": "Zemplén Festival, Kvintesszencia Masterclass, August"
+      }
+    },
+    {
+      "year": "2026",
+      "text": {
+        "hu": "MOL Új-Európa Alapítvány koncertek, július",
+        "en": "MOL New Europe Foundation concerts, July"
+      }
+    },
+    {
+      "year": "2026",
+      "text": {
+        "hu": "MOL Új-Európa Alapítvány koncertek, június",
+        "en": "MOL New Europe Foundation concerts, June"
+      }
+    },
+    {
+      "year": "2026",
+      "text": {
+        "hu": "Döbrönte Zsófi: A varázsfuvola, rendezővizsga, SZFE, április",
+        "en": "Zsófi Döbrönte: The Magic Flute, directing exam, SZFE, April"
+      }
+    },
+    {
+      "year": "2026",
+      "text": {
+        "hu": "Liszt-dal koncert Szabó Eszterrel, április",
+        "en": "Liszt song recital with Eszter Szabó, April"
+      }
+    },
+    {
+      "year": "2026",
+      "text": {
+        "hu": "Kvintesszencia Mesteriskola vizsgakoncert, január",
+        "en": "Kvintesszencia Masterclass exam recital, January"
+      }
+    },
+    {
+      "year": "2025",
+      "text": {
+        "hu": "Rost Andrea Operaakadémia, A varázsfuvola, Nyíregyháza, augusztus",
+        "en": "Andrea Rost Opera Academy, The Magic Flute, Nyíregyháza, August"
+      }
+    },
+    {
+      "year": "2025",
+      "text": {
+        "hu": "Festival Academy: Humperdinck: János és Gretel — Szerep: Álommanó, július",
+        "en": "Festival Academy: Humperdinck: Hansel and Gretel — Role: Dream Fairy, July"
+      }
+    },
+    {
+      "year": "2025",
+      "text": {
+        "hu": "Kvintesszencia Mesteriskola vizsgakoncert, január",
+        "en": "Kvintesszencia Masterclass final concert, January"
+      }
+    },
+    {
+      "year": "2024",
+      "text": {
+        "hu": "Karácsonyi koncert a Kodály Filharmonikusokkal, december",
+        "en": "Christmas concert with the Kodály Philharmonic Orchestra, December"
+      }
+    },
+    {
+      "year": "2024",
+      "text": {
+        "hu": "Zeneakadémia, kamarazene koncert az Ötöshangzat fúvósötössel, november",
+        "en": "Liszt Academy of Music, chamber music concert with the Ötöshangzat wind quintet, November"
+      }
+    },
+    {
+      "year": "2024",
+      "text": {
+        "hu": "Koncertek a Sola Scriptura Teológiai Főiskola ének- és zenekarával, augusztus",
+        "en": "Concerts with the choir and orchestra of Sola Scriptura Theological College, August"
+      }
+    },
+    {
+      "year": "2024",
+      "text": {
+        "hu": "Ördögkatlan Fesztivál, koncert Ádány-Pál Rebeka muzikológus előadásával, július",
+        "en": "Ördögkatlan Festival, concert with musicologist Rebeka Ádány-Pál, July"
+      }
+    },
+    {
+      "year": "2024",
+      "text": {
+        "hu": "Zeneakadémia, MA diplomakoncert az Era Nova kamarazenekarral, április",
+        "en": "Liszt Academy of Music, MA graduation concert with the Era Nova chamber orchestra, April"
+      }
+    },
+    {
+      "year": "2023",
+      "text": {
+        "hu": "Kodály központ, koncert a Pécsi Filharmonikusokkal, november",
+        "en": "Kodály Centre, concert with the Pécs Philharmonic Orchestra, November"
+      }
+    },
+    {
+      "year": "2023",
+      "text": {
+        "hu": "Koncert a Budapesti Vonósokkal, október",
+        "en": "Concert with the Budapest Strings, October"
+      }
+    },
+    {
+      "year": "2023",
+      "text": {
+        "hu": "Ars Sacra Fesztivál, koncert az Era Nova kamarazenekarral, október",
+        "en": "Ars Sacra Festival, concert with the Era Nova Chamber Orchestra, October"
+      }
+    },
+    {
+      "year": "2022",
+      "text": {
+        "hu": "Debreceni Egyetem, kortárs operaelőadás a KorTársulattal, december",
+        "en": "University of Debrecen, contemporary opera with the KorTársulat, December"
+      }
+    }
   ],
   "competitions": [
-    { "year": "", "text": { "hu": "I. Operaverseny, Magyar Állami Operaház, II. forduló", "en": "1st Opera Competition, Hungarian State Opera House, Round 2" } },
-    { "year": "2025", "text": { "hu": "Händel Opera Academy, Serse — Atalanta", "en": "Handel Opera Academy, Serse — Atalanta" } },
-    { "year": "", "text": { "hu": "Eredményes meghallgatás a Magyar Állami Operaháznál", "en": "Successful audition at the Hungarian State Opera House" } }
+    {
+      "year": "",
+      "text": {
+        "hu": "I. Operaverseny, Magyar Állami Operaház, II. forduló",
+        "en": "1st Opera Competition, Hungarian State Opera House, Round 2"
+      }
+    },
+    {
+      "year": "2025",
+      "text": {
+        "hu": "Händel Opera Academy, Serse — Atalanta",
+        "en": "Handel Opera Academy, Serse — Atalanta"
+      }
+    },
+    {
+      "year": "",
+      "text": {
+        "hu": "Eredményes meghallgatás a Magyar Állami Operaháznál",
+        "en": "Successful audition at the Hungarian State Opera House"
+      }
+    }
   ]
 }

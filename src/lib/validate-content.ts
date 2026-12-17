@@ -1,0 +1,87 @@
+// Server-side gate for anything the editor sends to /api/admin/publish.
+//
+// The editor should never be able to break the layout, so the published JSON
+// must have exactly the shape the page was built to read: same keys, same
+// types, same array item structure as the content the repo shipped with.
+// Templates come from the committed content itself — one source of truth.
+
+import { baseContent, type ContentBundle } from "@/lib/content";
+
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const MAX_STRING = 4000;
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+
+function checkShape(template: unknown, value: unknown, path: string): string | null {
+  if (Array.isArray(template)) {
+    if (!Array.isArray(value)) return `${path}: itt egy lista kell`;
+    if (template.length === 0) return null;
+    for (let i = 0; i < value.length; i++) {
+      const problem = checkShape(template[Math.min(i, template.length - 1)], value[i], `${path}[${i + 1}]`);
+      if (problem) return problem;
+    }
+    return null;
+  }
+
+  if (isPlainObject(template)) {
+    if (!isPlainObject(value)) return `${path}: itt egy objektum kell`;
+    for (const key of Object.keys(template)) {
+      if (!(key in value)) return `${path}.${key}: hiányzik`;
+      const problem = checkShape(template[key], value[key], `${path}.${key}`);
+      if (problem) return problem;
+    }
+    for (const key of Object.keys(value)) {
+      if (!(key in template)) return `${path}.${key}: ismeretlen mező`;
+    }
+    return null;
+  }
+
+  if (typeof template !== typeof value) {
+    return `${path}: ${typeof template === "number" ? "számot" : typeof template === "string" ? "szöveget" : typeof template} vártunk`;
+  }
+  if (typeof value === "string" && value.length > MAX_STRING) {
+    return `${path}: túl hosszú szöveg (${value.length} karakter)`;
+  }
+  return null;
+}
+
+/** Returns a Hungarian problem description, or null when the content is publishable. */
+export function validateContent(raw: unknown): string | null {
+  if (!isPlainObject(raw)) return "a tartalom nem objektum";
+
+  const shapeProblem = checkShape(baseContent, raw, "tartalom");
+  if (shapeProblem) return shapeProblem;
+
+  const content = raw as ContentBundle;
+
+  for (const [i, photo] of content.gallery.items.entries()) {
+    for (const axis of ["x", "y"] as const) {
+      const n = photo.focus[axis];
+      if (!Number.isFinite(n) || n < 0 || n > 100) {
+        return `galéria ${i + 1}. fotó: a kivágás ${axis.toUpperCase()} értéke 0 és 100 között legyen`;
+      }
+    }
+  }
+
+  for (const [i, video] of content.videos.items.entries()) {
+    const id = video.id.trim();
+    if (id !== "" && !YOUTUBE_ID.test(id)) {
+      return `videó ${i + 1}: a YouTube azonosító 11 karakter legyen (a link végén)`;
+    }
+    if (id === "") {
+      return `videó ${i + 1}: hiányzik a YouTube azonosító`;
+    }
+  }
+
+  for (const [i, article] of content.articles.items.entries()) {
+    if (!/^https?:\/\//.test(article.url.trim())) {
+      return `cikk ${i + 1}: a hivatkozás http:// vagy https:// kezdetű legyen`;
+    }
+    if (article.image.trim() !== "" && !article.image.trim().startsWith("/")) {
+      return `cikk ${i + 1}: a kép útvonala / jellel kezdődjön`;
+    }
+  }
+
+  return null;
+}
