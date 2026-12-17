@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       if (error.status === 401 || error.status === 403) {
         return fail(
           "github_auth",
-          "A GitHub elutasította a mentést — a token jogosultsága vagy érvényessége a kérdés. A piszkozatod megvan.",
+          "A GitHub elutasította a mentést: a GITHUB_TOKEN nem tud írni a repóba (Contents: Read and write jogosultság kell). A piszkozatod megvan.",
           502
         );
       }
