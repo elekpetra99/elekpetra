@@ -27,10 +27,15 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 68px; /* offset for fixed header (60px) + focus ring */
   -webkit-text-size-adjust: 100%; /* prevent iOS landscape text zoom */
   text-size-adjust: 100%;
+}
+
+/* Smooth anchor scrolling only where there is a precise, hovering pointer.
+   Touch devices keep native/instant scrolling so swipes never feel hijacked. */
+@media (hover: hover) and (pointer: fine) {
+  html { scroll-behavior: smooth; }
 }
 
 /* Mobile-first type floors (<768px): nothing below 0.8125rem (13px),
@@ -43,12 +48,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  /* iOS momentum scrolling */
-  -webkit-overflow-scrolling: touch;
-  /* Prevent rubber-band / overscroll fighting with snap */
-  overscroll-behavior-y: none;
-  /* Allow vertical panning but block horizontal gestures */
-  touch-action: pan-y;
 }
 
 @media (min-width: 768px) {
@@ -1022,6 +1021,67 @@ p {
   width: 100%;
   height: 100%;
   border: 0;
+  touch-action: pan-y;
+}
+
+/* Click-to-load facade: static thumbnail + gold play glyph. Keeps vertical
+   swipes scrolling the page instead of being swallowed by a live embed. */
+.video-facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--cream-dark);
+  cursor: pointer;
+  display: block;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+
+.video-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.video-facade::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  z-index: 1;
+}
+
+.video-facade::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -9px 0 0 -5px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--cream);
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-facade:hover img {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  .video-facade:hover::before {
+    background: var(--burgundy-dark);
+  }
 }
 
 .video-caption {
@@ -1450,6 +1510,55 @@ footer {
   @media (hover: hover) and (pointer: fine) {
   .gallery-item:hover .gallery-photo { transform: none; }
 }
+}
+
+/* ===== MOBILE SPACING (<=767px) ===== */
+/* Desktop (>=768px) keeps the original rhythm tokens and gaps. */
+@media (max-width: 767px) {
+  :root {
+    --pad-l: clamp(2.5rem, 9vw, 3rem);
+    --pad-m: clamp(1.125rem, 4.5vw, 1.75rem);
+  }
+
+  /* Hero */
+  #hero { padding-bottom: 1.25rem; }
+  .hero-grid { gap: 0.5rem; }
+  .hero-text { padding: 0.75rem 1.25rem 0.5rem; }
+  main h1::after { margin: 0.75rem auto 0.875rem; }
+  .subtitle { margin-bottom: 0.5rem; }
+  .lead { margin: 0 auto 1.25rem; }
+  .buttons { gap: 0.75rem; margin-bottom: 1rem; }
+
+  /* About: CV rows and sub-heading gaps */
+  .about-text h3 { margin-top: var(--pad-m); }
+  .highlight-item { padding: 0.4rem 0; }
+
+  /* Repertoire */
+  .repertoire-intro { margin-bottom: 1.125rem; }
+  .mc-item { padding: 0.55rem 0; }
+
+  /* Media / videos / articles intros */
+  .media-intro { margin-bottom: 1.125rem; }
+
+  /* Videos */
+  .videos-grid { gap: 1rem; }
+  .video-item { padding: 0.75rem; }
+  .video-caption { padding-top: 0.5rem; }
+
+  /* Articles */
+  .articles-list { gap: 0.75rem; }
+
+  /* Contact */
+  .contact-grid { gap: 1.5rem; }
+  .contact-info p { margin-bottom: 1rem; }
+  .contact-block { margin-bottom: 1rem; }
+  .contact-form form { padding: 1rem; }
+  .contact-form input,
+  .contact-form textarea { margin-bottom: 0.75rem; }
+
+  /* Footer */
+  footer { padding: 1.5rem 1.25rem; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  .footer-grid { gap: 0.75rem; }
 }
 
 /* ===== MOBILE SAFE-AREA ADJUSTMENTS ===== */
