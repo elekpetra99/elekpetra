@@ -56,15 +56,17 @@ export type ColorKey =
   | "burgundyDark";
 
 export const COLOR_TOKENS: { key: ColorKey; label: string; cssVar: string; note?: string }[] = [
-  { key: "cream", label: "Háttér", cssVar: "--cream", note: "Az oldal alap háttere" },
+  { key: "cream", label: "Háttér", cssVar: "--cream", note: "Az oldal alap háttere (mély éjszakai kék)" },
   { key: "creamDark", label: "Szekció háttér", cssVar: "--cream-dark", note: "A váltakozó szekciók háttere" },
   { key: "stone", label: "Vonalak", cssVar: "--stone", note: "Elválasztók, keretek" },
   { key: "warmGray", label: "Halvány szöveg", cssVar: "--warm-gray", note: "Lábléc, segédszöveg, alcímek" },
-  { key: "charcoal", label: "Sötét kiegészítő", cssVar: "--charcoal" },
-  { key: "nearBlack", label: "Fő szövegszín", cssVar: "--near-black" },
-  { key: "burgundy", label: "Kiemelés", cssVar: "--burgundy", note: "Gombok, linkek, akcentus" },
-  { key: "burgundyLight", label: "Kiemelés — világos", cssVar: "--burgundy-light" },
-  { key: "burgundyDark", label: "Kiemelés — sötét", cssVar: "--burgundy-dark", note: "Gomb hover" },
+  { key: "charcoal", label: "Sötét kiegészítő", cssVar: "--charcoal", note: "Másodlagos gomb szövege/kerete" },
+  { key: "nearBlack", label: "Fő szövegszín", cssVar: "--near-black", note: "Vanília papír szöveg" },
+  { key: "burgundy", label: "Kiemelés", cssVar: "--burgundy", note: "Arany levél: linkek, gombok, akcentus" },
+  { key: "burgundyLight", label: "Kiemelés — világos", cssVar: "--burgundy-light", note: "Halvány arany: díszítés, fókuszgyűrű" },
+  // Token name kept for compatibility; on the dark theme hover BRIGHTENS the
+  // gold (a darker gold would lose contrast on navy), despite the label.
+  { key: "burgundyDark", label: "Kiemelés — sötét", cssVar: "--burgundy-dark", note: "Gomb/link hover — a sötét témában világosabb arany" },
 ];
 
 export type Theme = {
@@ -74,17 +76,17 @@ export type Theme = {
 
 export const DEFAULT_THEME: Theme = {
   colors: {
-    cream: "#faf6f0",
-    creamDark: "#f4ede6",
-    stone: "#e6dcd2",
-    warmGray: "#71675d",
-    charcoal: "#43302e",
-    nearBlack: "#221614",
-    burgundy: "#8a1f2b",
-    burgundyLight: "#a8555f",
-    burgundyDark: "#5f1219",
+    cream: "#0e1c30",
+    creamDark: "#152640",
+    stone: "#2f4360",
+    warmGray: "#b8b3a4",
+    charcoal: "#d9cfb2",
+    nearBlack: "#f4eedf",
+    burgundy: "#d3a64d",
+    burgundyLight: "#f0d79a",
+    burgundyDark: "#e8c87e",
   },
-  fonts: { display: "cormorant", body: "crimson", ui: "crimson" },
+  fonts: { display: "cormorant", body: "crimson", ui: "jost" },
 };
 
 export const HEX = /^#[0-9a-fA-F]{6}$/;

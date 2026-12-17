@@ -1,18 +1,18 @@
 {
   "colors": {
-    "cream": "#faf6f0",
-    "creamDark": "#f4ede6",
-    "stone": "#e6dcd2",
-    "warmGray": "#71675d",
-    "charcoal": "#43302e",
-    "nearBlack": "#221614",
-    "burgundy": "#8a1f2b",
-    "burgundyLight": "#a8555f",
-    "burgundyDark": "#5f1219"
+    "cream": "#0e1c30",
+    "creamDark": "#152640",
+    "stone": "#2f4360",
+    "warmGray": "#b8b3a4",
+    "charcoal": "#d9cfb2",
+    "nearBlack": "#f4eedf",
+    "burgundy": "#d3a64d",
+    "burgundyLight": "#f0d79a",
+    "burgundyDark": "#e8c87e"
   },
   "fonts": {
     "display": "cormorant",
     "body": "crimson",
-    "ui": "crimson"
+    "ui": "jost"
   }
 }

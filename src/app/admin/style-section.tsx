@@ -56,8 +56,8 @@ function ContrastChecks({ colors }: { colors: Theme["colors"] }) {
             <span
               className="contrast-swatch"
               style={{
-                background: HEX.test(colors[pair.bg]) ? colors[pair.bg] : "#fff",
-                color: HEX.test(colors[pair.fg]) ? colors[pair.fg] : "#000",
+                background: HEX.test(colors[pair.bg]) ? colors[pair.bg] : "var(--cream)",
+                color: HEX.test(colors[pair.fg]) ? colors[pair.fg] : "var(--near-black)",
               }}
               aria-hidden="true"
             >

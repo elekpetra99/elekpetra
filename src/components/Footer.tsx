@@ -8,10 +8,10 @@ export function Footer() {
   return (
     <footer>
       <div className="footer-grid">
-        <div style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem" }}>
+        <div className="footer-name">
           {t.footer.name}
         </div>
-        <div style={{ fontSize: "0.875rem", color: "var(--warm-gray)", textAlign: "center" }}>
+        <div className="footer-copy">
           © {new Date().getFullYear()} {t.footer.name}. {t.footer.rights}
         </div>
       </div>
