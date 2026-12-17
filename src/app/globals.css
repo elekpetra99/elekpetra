@@ -147,16 +147,6 @@ nav {
   letter-spacing: 0;
 }
 
-.logo::after {
-  content: "";
-  display: inline-block;
-  width: 24px;
-  height: 1px;
-  margin-left: 0.5rem;
-  vertical-align: middle;
-  background: var(--burgundy);
-}
-
 /* Desktop nav — hidden on mobile */
 .nav-links {
   display: none;
