@@ -100,7 +100,9 @@
   text-align: left;
   cursor: pointer;
 }
-.rail-link:hover { background: var(--cream-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .rail-link:hover { background: var(--cream-dark); }
+}
 .rail-link[aria-current="true"] {
   border-left-color: var(--burgundy);
   background: var(--cream-dark);
@@ -284,10 +286,14 @@
   cursor: pointer;
   border-radius: 0;
 }
-.row-tools button:hover:not(:disabled) { border-color: var(--a-soft); background: var(--cream-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .row-tools button:hover:not(:disabled) { border-color: var(--a-soft); background: var(--cream-dark); }
+}
 .row-tools button:disabled { opacity: 0.35; cursor: default; }
 .row-tools .danger { color: var(--burgundy); }
-.row-tools .danger:hover { border-color: var(--burgundy); }
+@media (hover: hover) and (pointer: fine) {
+  .row-tools .danger:hover { border-color: var(--burgundy); }
+}
 
 /* Photo row: preview + crop sliders sit together in the left column so they
    read as one control; the text fields go next to them on desktop and below
@@ -360,13 +366,17 @@
   cursor: pointer;
   border-radius: 0;
 }
-.btn-a:hover { background: var(--cream-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-a:hover { background: var(--cream-dark); }
+}
 .btn-a.primary {
   background: var(--burgundy);
   border-color: var(--burgundy);
   color: var(--cream);
 }
-.btn-a.primary:hover { background: var(--burgundy-dark); border-color: var(--burgundy-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-a.primary:hover { background: var(--burgundy-dark); border-color: var(--burgundy-dark); }
+}
 .btn-a.primary:disabled { opacity: 0.55; cursor: progress; }
 .btn-a.small { font-size: 0.8125rem; padding: 0.3rem 0.6rem; }
 
@@ -382,7 +392,9 @@
   cursor: pointer;
   border-radius: 0;
 }
-.add-row:hover { color: var(--a-ink); border-color: var(--a-soft); background: var(--cream-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .add-row:hover { color: var(--a-ink); border-color: var(--a-soft); background: var(--cream-dark); }
+}
 
 .rail-only { display: block; }
 .mobile-only { display: none; }
@@ -415,7 +427,9 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.link-a:hover { color: var(--burgundy-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .link-a:hover { color: var(--burgundy-dark); }
+}
 
 .msg {
   font-size: 0.8125rem;
