@@ -9,6 +9,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, SITE_DESCRIPTION_HU } from "@/lib/site";
+import { getOgImage } from "@/lib/og";
 import { themeToCssVars, type Theme } from "@/lib/theme";
 import themeJson from "@content/theme.json";
 
@@ -68,6 +69,11 @@ const fontVariables = [cormorant, crimson, playfair, ebgaramond, lora, jost]
   .map((font) => font.variable)
   .join(" ");
 
+// Preview deployments are public, non-production mirrors — keep them out of
+// search engines and link previews' caches.
+const isPreviewDeploy = process.env.VERCEL_ENV === "preview";
+const ogImage = getOgImage();
+
 // Site default is Hungarian (matches LanguageProvider default); the client
 // TitleManager swaps title/lang on language switch.
 export const metadata: Metadata = {
@@ -94,10 +100,10 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Elek Petra — szoprán",
+        url: ogImage.path,
+        width: ogImage.width,
+        height: ogImage.height,
+        alt: ogImage.alt,
       },
     ],
   },
@@ -105,9 +111,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Elek Petra — Szoprán",
     description: SITE_DESCRIPTION_HU,
-    images: ["/og-image.jpg"],
+    images: [{ url: ogImage.path, alt: ogImage.alt }],
   },
-  robots: { index: true, follow: true },
+  robots: isPreviewDeploy
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -115,17 +123,38 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
+  themeColor: "#0e1c30",
 };
 
-const personJsonLd = {
+// Only facts the site itself states — no invented awards, venues or events.
+const personId = `${SITE_URL}/#person`;
+const websiteId = `${SITE_URL}/#website`;
+
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Elek Petra",
-  alternateName: "Petra Elek",
-  jobTitle: "Soprano",
-  url: SITE_URL,
-  image: `${SITE_URL}/portrait.jpg`,
-  sameAs: ["https://www.instagram.com/elektra.579"],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Elek Petra",
+      alternateName: "Petra Elek",
+      jobTitle: "Szoprán énekesnő",
+      description: "Soprano",
+      url: SITE_URL,
+      image: [`${SITE_URL}/portrait.jpg`],
+      sameAs: ["https://www.instagram.com/elektra.579"],
+      knowsAbout: ["Klasszikus éneklés", "Opera", "Oratórium", "Dalének"],
+      mainEntityOfPage: { "@type": "ProfilePage", "@id": `${SITE_URL}/#page` },
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: "Elek Petra — Szoprán",
+      url: SITE_URL,
+      inLanguage: ["hu", "en"],
+      publisher: { "@id": personId },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -139,7 +168,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </body>
     </html>

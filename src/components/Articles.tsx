@@ -30,7 +30,7 @@ export function Articles() {
                 rel="noopener noreferrer"
                 className="article-item"
               >
-                <img src={a.image} alt={title} className="article-image" loading="lazy" />
+                <img src={a.image} alt={title} className="article-image" loading="lazy" decoding="async" />
                 <div className="article-body">
                   <span className="article-source">{a.source}</span>
                   <span className="article-title">{title}</span>

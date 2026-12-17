@@ -4,4 +4,4 @@
 export const SITE_URL = "https://elekpetra.com";
 
 export const SITE_DESCRIPTION_HU =
-  "Elek Petra klasszikus szoprán hivatalos honlapja — koncertek, mesterkurzusok, média és kapcsolatfelvétel.";
+  "Elek Petra klasszikus szoprán énekesnő hivatalos honlapja — koncertek, mesterkurzusok, média, galéria, sajtómegjelenések és kapcsolatfelvétel.";

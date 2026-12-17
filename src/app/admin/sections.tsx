@@ -33,6 +33,7 @@ const yearFieldProps = {
 function HeroImageField({ c, mutate }: Props) {
   const portrait = c.site.hero.portrait;
   const focus = portrait.focus ?? { x: 50, y: 50 };
+  const ogFocus = portrait.ogFocus ?? { x: 50, y: 18 };
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
@@ -62,6 +63,7 @@ function HeroImageField({ c, mutate }: Props) {
           width: result.width,
           height: result.height,
           focus: { x: 50, y: 50 },
+          ogFocus: { x: 50, y: 18 },
         };
       });
       setMsg({
@@ -120,6 +122,29 @@ function HeroImageField({ c, mutate }: Props) {
           menti (480 / 900 / 1350 méret, AVIF + WebP), az oldalra a Közzététellel kerül fel. Jelenlegi
           méret: {portrait.width}×{portrait.height} px.
         </p>
+        <div className="og-crop">
+          <p className="field-label">Megosztási kép (Facebook, Messenger, LinkedIn)</p>
+          <div className="og-preview">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={localPreview ?? portrait.src}
+              alt=""
+              draggable={false}
+              style={{ objectPosition: `${ogFocus.x}% ${ogFocus.y}%` }}
+            />
+          </div>
+          <FocusFields
+            label="Megosztási kép"
+            x={ogFocus.x}
+            y={ogFocus.y}
+            onChange={(next) => mutate((d) => { d.site.hero.portrait.ogFocus = next; })}
+          />
+          <p className="hint">
+            1200×630-as kivágás a linkelőnézetben. A teljes portrénál magasabb Y
+            érték a személyt a kép közepére tolja; a 18 körüli érték hagyja a
+            fej felett a levegőt.
+          </p>
+        </div>
         {msg && (
           <p className={msg.kind === "err" ? "msg err" : "msg ok"} role="status">
             {msg.text}
@@ -452,10 +477,12 @@ function FocusFields({
   x,
   y,
   onChange,
+  label = "Kivágás",
 }: {
   x: number;
   y: number;
   onChange: (next: { x: number; y: number }) => void;
+  label?: string;
 }) {
   const id = useId();
   const clamp = (v: number) => Math.min(100, Math.max(0, Number.isFinite(v) ? Math.round(v) : 0));
@@ -463,7 +490,7 @@ function FocusFields({
   return (
     <div className="focus-row">
       <div className="focus-item">
-        <label htmlFor={`${id}-x`}>Kivágás X</label>
+        <label htmlFor={`${id}-x`}>{label} X</label>
         <input
           id={`${id}-x`}
           type="range"
@@ -476,13 +503,13 @@ function FocusFields({
           type="number"
           min={0}
           max={100}
-          aria-label="Kivágás X százalék"
+          aria-label={`${label} X százalék`}
           value={x}
           onChange={(e) => onChange({ x: clamp(Number(e.target.value)), y })}
         />
       </div>
       <div className="focus-item">
-        <label htmlFor={`${id}-y`}>Kivágás Y</label>
+        <label htmlFor={`${id}-y`}>{label} Y</label>
         <input
           id={`${id}-y`}
           type="range"
@@ -495,7 +522,7 @@ function FocusFields({
           type="number"
           min={0}
           max={100}
-          aria-label="Kivágás Y százalék"
+          aria-label={`${label} Y százalék`}
           value={y}
           onChange={(e) => onChange({ x, y: clamp(Number(e.target.value)) })}
         />

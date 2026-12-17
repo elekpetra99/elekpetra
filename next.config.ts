@@ -15,7 +15,20 @@ const nextConfig: NextConfig = {
   // server bundle so Vercel traces the real binary.
   serverExternalPackages: ["sharp"],
   async headers() {
+    // Preview deployments carry the existing admin-disabled flag; keep them
+    // out of search indexes at the header level too.
+    const preview =
+      process.env.VERCEL_ENV === "preview" ||
+      process.env.NEXT_PUBLIC_ADMIN_DISABLED === "1";
     return [
+      ...(preview
+        ? [
+            {
+              source: "/(.*)",
+              headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+            },
+          ]
+        : []),
       {
         source: "/:name.jpg",
         headers: [

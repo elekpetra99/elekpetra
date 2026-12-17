@@ -200,6 +200,7 @@ export function Media() {
               className="lightbox-img"
               src={current.src}
               alt={pick(current.alt, lang) || "Elek Petra — Gallery"}
+              decoding="async"
               draggable={false}
               onContextMenu={(e) => e.preventDefault()}
               onClick={(e) => e.stopPropagation()}
