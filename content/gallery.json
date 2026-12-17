@@ -135,23 +135,6 @@
         "x": 51,
         "y": 44
       }
-    },
-    {
-      "id": "gallery-09",
-      "src": "/gallery-09.jpg?v=1",
-      "base": "/opt/gallery-09",
-      "caption": {
-        "hu": "Teszt fotó",
-        "en": "Test photo"
-      },
-      "alt": {
-        "hu": "Teszt fotó",
-        "en": "Test photo"
-      },
-      "focus": {
-        "x": 50,
-        "y": 50
-      }
     }
   ]
 }
