@@ -90,7 +90,6 @@ function AdminApp() {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewNonce, setPreviewNonce] = useState(0);
   const [loginError, setLoginError] = useState<string | null>(null);
-  const mainRef = useRef<HTMLDivElement | null>(null);
 
   const load = useCallback(async () => {
     const response = await fetch("/api/admin/content", { cache: "no-store" });
@@ -146,7 +145,6 @@ function AdminApp() {
 
   const changeSection = (key: SectionKey) => {
     setActive(key);
-    mainRef.current?.scrollIntoView({ block: "start" });
   };
 
   async function login(event: React.FormEvent<HTMLFormElement>) {
@@ -316,10 +314,7 @@ function AdminApp() {
             type="button"
             className="btn-a small preview-btn"
             aria-expanded={previewOpen}
-            onClick={() => {
-              if (!previewOpen) mainRef.current?.scrollIntoView({ block: "start" });
-              setPreviewOpen((open) => !open);
-            }}
+            onClick={() => setPreviewOpen((open) => !open)}
           >
             {previewOpen ? "Előnézet bezárása" : "Előnézet"}
           </button>
@@ -361,7 +356,7 @@ function AdminApp() {
           <div className="rail-only">{publishPanel}</div>
         </aside>
 
-        <div className="admin-main" ref={mainRef}>
+        <div className="admin-main">
           {previewOpen && (
             <div className="preview-panel">
               <header>
@@ -419,10 +414,7 @@ function AdminApp() {
             type="button"
             className="btn-a"
             aria-expanded={previewOpen}
-            onClick={() => {
-              if (!previewOpen) mainRef.current?.scrollIntoView({ block: "start" });
-              setPreviewOpen((o) => !o);
-            }}
+            onClick={() => setPreviewOpen((o) => !o)}
           >
             {previewOpen ? "Előnézet ✕" : "Előnézet"}
           </button>
