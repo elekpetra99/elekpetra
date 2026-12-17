@@ -54,13 +54,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
 
     // Strip stale #hash from refreshes so the browser doesn't jump to a section
-    // on second render (mobile pull-to-refresh preserves the hash).
+    // on second render (mobile pull-to-refresh preserves the hash). Never touch
+    // the scroll position here: on iOS back-navigation that scrollTo made the
+    // page jump to the top on its own.
     if (window.location.hash) {
       const url = new URL(window.location.href);
       url.hash = "";
       window.history.replaceState({}, "", url.toString());
-      // restore scroll position the browser saved for the reload
-      window.scrollTo({ top: 0 });
     }
   }, []);
 

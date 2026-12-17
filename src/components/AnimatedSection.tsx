@@ -15,6 +15,11 @@ interface AnimatedSectionProps {
   aboveFold?: boolean;
 }
 
+// Touch / narrow screens reveal with opacity only: a transformed hidden state
+// extends the scrollable overflow area and animates under the finger while
+// slow-scrolling, which reads as the page moving by itself.
+const OPACITY_ONLY_QUERY = "(hover: none), (pointer: coarse), (max-width: 767px)";
+
 export function AnimatedSection({
   children,
   className = "",
@@ -26,6 +31,15 @@ export function AnimatedSection({
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(aboveFold);
   const [hasAnimated, setHasAnimated] = useState(aboveFold);
+  const [opacityOnly, setOpacityOnly] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(OPACITY_ONLY_QUERY);
+    const update = () => setOpacityOnly(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const element = ref.current;
@@ -72,8 +86,10 @@ export function AnimatedSection({
   // Build inline styles for transform
   const getStyle = (): React.CSSProperties => {
     const base: React.CSSProperties = {
-      transition: "opacity 0.7s ease-out, transform 0.7s ease-out",
-      transitionDelay: isVisible && delay > 0 ? `${delay * 100}ms` : "0ms",
+      transition: opacityOnly
+        ? "opacity 0.7s ease-out"
+        : "opacity 0.7s ease-out, transform 0.7s ease-out",
+      transitionDelay: !opacityOnly && isVisible && delay > 0 ? `${delay * 100}ms` : "0ms",
     };
 
     // Always visible after animation
@@ -83,7 +99,9 @@ export function AnimatedSection({
     } else {
       // Hidden state before animation
       base.opacity = 0;
-      if (animation === "fadeUp") {
+      if (opacityOnly) {
+        base.transform = "none";
+      } else if (animation === "fadeUp") {
         base.transform = "translateY(30px)";
       } else if (animation === "scaleIn") {
         base.transform = "scale(0.98)";

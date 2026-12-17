@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageContext";
 import { pick } from "@/lib/content";
 
@@ -12,6 +12,15 @@ export function Videos() {
   // Only the tapped video mounts a YouTube iframe; everything else stays a
   // static facade so touch scrolling never lands inside a cross-origin frame.
   const [activeId, setActiveId] = useState<string | null>(null);
+  const frameRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const activate = (id: string) => {
+    // Move focus off the facade button (which unmounts) onto the frame
+    // container, without scrolling, before the iframe mounts — so the iframe
+    // has no focused element to scroll into view on iOS.
+    frameRefs.current[id]?.focus({ preventScroll: true });
+    setActiveId(id);
+  };
 
   return (
     <section id="videos" tabIndex={-1} aria-label={t.videos.title}>
@@ -25,7 +34,13 @@ export function Videos() {
             const active = activeId === v.id;
             return (
               <div key={v.id} className="video-item">
-                <div className="video-frame">
+                <div
+                  className="video-frame"
+                  tabIndex={-1}
+                  ref={(el) => {
+                    frameRefs.current[v.id] = el;
+                  }}
+                >
                   {active ? (
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1`}
@@ -33,13 +48,14 @@ export function Videos() {
                       allow={ALLOW}
                       referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
+                      tabIndex={-1}
                     />
                   ) : (
                     <button
                       type="button"
                       className="video-facade"
                       aria-label={`Lejátszás: ${title}`}
-                      onClick={() => setActiveId(v.id)}
+                      onClick={() => activate(v.id)}
                     >
                       <img
                         src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
