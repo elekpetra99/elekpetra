@@ -165,6 +165,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="hu" className={fontVariables} style={themeStyle}>
       <body>
+        {/* Video thumbnails (i.ytimg.com) load with the page; the
+            youtube-nocookie embed only loads after a click. React hoists
+            these into <head>. */}
+        <link rel="preconnect" href="https://i.ytimg.com" />
+        <link rel="dns-prefetch" href="https://i.ytimg.com" />
+        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+        <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
         {children}
         <script
           type="application/ld+json"

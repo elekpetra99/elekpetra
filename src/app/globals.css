@@ -1098,6 +1098,28 @@ p {
   }
 }
 
+/* Thumbnail overlay held above the freshly mounted iframe until the player
+   reports playback, so the frame never flashes blank navy while loading.
+   pointer-events:none from the start so it never swallows clicks meant for
+   the YouTube controls underneath. */
+.video-facade-overlay {
+  z-index: 3;
+  pointer-events: none;
+  cursor: default;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.video-facade-overlay.is-revealed {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-facade-overlay {
+    transition: none;
+  }
+}
+
 .video-caption {
   display: flex;
   flex-direction: column;
