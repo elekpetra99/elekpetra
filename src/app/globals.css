@@ -864,13 +864,17 @@ p {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 0.75rem;
+  padding: 0.75rem 0.625rem 0.4rem;
   /* Flat 88% navy band under the caption so vanilla text clears AA on any
      photo; fades to transparent above. */
   background: linear-gradient(to top, rgba(6, 12, 22, 0.88) 0%, rgba(6, 12, 22, 0.88) 55%, rgba(6, 12, 22, 0) 100%);
   color: var(--near-black);
   opacity: 0;
   transition: opacity 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .gallery-overlay { padding: 0.75rem; }
 }
 
 .gallery-item:focus-within .gallery-overlay,
@@ -890,6 +894,7 @@ p {
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-style: italic;
+  line-height: 1.2;
   margin-bottom: 0.15rem;
   color: var(--near-black);
 }
