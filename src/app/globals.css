@@ -1053,7 +1053,7 @@ p {
   display: block;
   touch-action: pan-y;
   overflow: hidden;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.15s ease;
 }
 
 /* Activated: sits above the iframe until the player reports playback, then
