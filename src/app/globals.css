@@ -1071,7 +1071,8 @@ p {
   height: 56px;
   margin: -28px 0 0 -28px;
   border-radius: 50%;
-  background: var(--burgundy);
+  /* Vanilla paper disc, slightly translucent so the thumbnail reads through */
+  background: color-mix(in srgb, var(--charcoal) 82%, transparent);
   z-index: 1;
 }
 
@@ -1093,7 +1094,7 @@ p {
     transform: scale(1.02);
   }
   .video-facade:hover::before {
-    background: var(--burgundy-dark);
+    background: color-mix(in srgb, var(--near-black) 92%, transparent);
   }
 }
 
