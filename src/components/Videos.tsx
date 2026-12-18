@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type SyntheticEvent } from "react";
 import { useLanguage } from "@/components/LanguageContext";
 import { pick } from "@/lib/content";
 
@@ -20,6 +20,22 @@ export function Videos() {
     // has no focused element to scroll into view on iOS.
     frameRefs.current[id]?.focus({ preventScroll: true });
     setActiveId(id);
+  };
+
+  // An iframe inserted after the click does not inherit the click's user
+  // activation in every browser, so `autoplay=1` alone can leave the player
+  // sitting on its idle thumbnail. Nudge it through the embedded player's
+  // postMessage API once it has loaded (`enablejsapi=1` in the src).
+  const playOnLoad = (e: SyntheticEvent<HTMLIFrameElement>) => {
+    const win = e.currentTarget.contentWindow;
+    if (!win) return;
+    const cmd = JSON.stringify({ event: "command", func: "playVideo", args: [] });
+    // The player script attaches a moment after the document load event, so
+    // send the command a few times until it lands; a repeat while playing is a
+    // no-op.
+    [0, 250, 700, 1400].forEach((t) =>
+      t === 0 ? win.postMessage(cmd, "*") : window.setTimeout(() => win.postMessage(cmd, "*"), t)
+    );
   };
 
   return (
@@ -43,12 +59,13 @@ export function Videos() {
                 >
                   {active ? (
                     <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1`}
+                      src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1&playsinline=1&enablejsapi=1`}
                       title={title}
                       allow={ALLOW}
                       referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
                       tabIndex={-1}
+                      onLoad={playOnLoad}
                     />
                   ) : (
                     <button
