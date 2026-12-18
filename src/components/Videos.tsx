@@ -129,6 +129,7 @@ export function Videos() {
           {content.videos.items.map((v) => {
             const title = pick(v.title, lang);
             const active = activeId === v.id;
+            const thumb = `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
             return (
               <div key={v.id} className="video-item">
                 <div
@@ -150,37 +151,36 @@ export function Videos() {
                       onLoad={playOnLoad}
                     />
                   )}
-                  {active ? (
-                    // Non-interactive thumbnail overlay on top of the iframe:
-                    // keeps the frame from flashing blank navy while the
-                    // player loads, then fades out once playback starts.
-                    <div
-                      className={`video-facade video-facade-overlay${
-                        revealedId === v.id ? " is-revealed" : ""
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <img
-                        src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
-                        alt=""
-                        decoding="async"
-                      />
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      className="video-facade"
-                      aria-label={`Lejátszás: ${title}`}
-                      onClick={() => activate(v.id)}
-                    >
-                      <img
-                        src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  )}
+                  {/* Same button + <img> node for the whole lifetime of the
+                      card: on activation it stops taking pointer events and
+                      simply fades out once the player is playing. Re-mounting
+                      the thumbnail as a different element re-decodes the image
+                      and flashes the frame background. */}
+                  <button
+                    type="button"
+                    className={`video-facade${active ? " is-active" : ""}${
+                      active && revealedId === v.id ? " is-revealed" : ""
+                    }`}
+                    aria-label={`Lejátszás: ${title}`}
+                    aria-hidden={active || undefined}
+                    tabIndex={active ? -1 : 0}
+                    onClick={() => {
+                      if (!active) activate(v.id);
+                    }}
+                  >
+                    <img
+                      src={thumb}
+                      alt=""
+                      loading={active ? "eager" : "lazy"}
+                      decoding="async"
+                      onError={(e) => {
+                        if (!e.currentTarget.dataset.fallback) {
+                          e.currentTarget.dataset.fallback = "1";
+                          e.currentTarget.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+                        }
+                      }}
+                    />
+                  </button>
                 </div>
                 <div className="video-caption">
                   <span className="video-title">{title}</span>

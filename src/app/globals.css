@@ -1035,13 +1035,15 @@ p {
   height: 100%;
   border: 0;
   touch-action: pan-y;
+  z-index: 1;
 }
 
-/* Click-to-load facade: static thumbnail + gold play glyph. Keeps vertical
+/* Click-to-load facade: static thumbnail + vanilla play glyph. Keeps vertical
    swipes scrolling the page instead of being swallowed by a live embed. */
 .video-facade {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   padding: 0;
@@ -1051,6 +1053,25 @@ p {
   display: block;
   touch-action: pan-y;
   overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+/* Activated: sits above the iframe until the player reports playback, then
+   fades away. pointer-events:none so the YouTube controls underneath are
+   clickable from the moment the iframe mounts. */
+.video-facade.is-active {
+  pointer-events: none;
+  cursor: default;
+}
+
+.video-facade.is-revealed {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-facade {
+    transition: none;
+  }
 }
 
 .video-facade img {
@@ -1098,27 +1119,8 @@ p {
   }
 }
 
-/* Thumbnail overlay held above the freshly mounted iframe until the player
-   reports playback, so the frame never flashes blank navy while loading.
-   pointer-events:none from the start so it never swallows clicks meant for
-   the YouTube controls underneath. */
-.video-facade-overlay {
-  z-index: 3;
-  pointer-events: none;
-  cursor: default;
-  opacity: 1;
-  transition: opacity 0.35s ease;
-}
-
-.video-facade-overlay.is-revealed {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .video-facade-overlay {
-    transition: none;
-  }
-}
+/* Thumbnail overlay is the facade button itself (it stays mounted above the
+   iframe and just fades out) — no separate overlay styles needed. */
 
 .video-caption {
   display: flex;
