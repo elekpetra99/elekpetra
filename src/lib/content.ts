@@ -31,10 +31,20 @@ export type ContentBundle = {
   about: typeof aboutJson;
   masterclasses: typeof masterclassesJson;
   gallery: typeof galleryJson;
-  videos: typeof videosJson;
+  videos: VideosContent;
   articles: typeof articlesJson;
   theme: typeof themeJson;
 };
+
+/** Optional `start` = playback offset in seconds (54:12 → 3252). */
+export type VideoItem = {
+  id: string;
+  title: { hu: string; en: string };
+  meta: { hu: string; en: string };
+  start?: number;
+};
+
+export type VideosContent = { items: VideoItem[] };
 
 export const baseContent: ContentBundle = {
   site: siteJson,

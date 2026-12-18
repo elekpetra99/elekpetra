@@ -142,7 +142,9 @@ export function Videos() {
                   {active && (
                     <iframe
                       ref={iframeRef}
-                      src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1&playsinline=1&enablejsapi=1`}
+                      src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&autoplay=1&playsinline=1&enablejsapi=1${
+                        v.start ? `&start=${Math.floor(v.start)}` : ""
+                      }`}
                       title={title}
                       allow={ALLOW}
                       referrerPolicy="strict-origin-when-cross-origin"

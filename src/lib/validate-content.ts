@@ -14,6 +14,12 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> =>
 const MAX_STRING = 4000;
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
+// Optional per-item fields: they may be present or absent on any item, even
+// though only one committed item happens to carry them (the shape check runs
+// against the committed content as its template).
+const OPTIONAL_KEY = /\.videos\.items\[\d+\]\.start$/;
+const isOptionalKey = (path: string) => OPTIONAL_KEY.test(path);
+
 function checkShape(template: unknown, value: unknown, path: string): string | null {
   if (Array.isArray(template)) {
     if (!Array.isArray(value)) return `${path}: itt egy lista kell`;
@@ -28,12 +34,17 @@ function checkShape(template: unknown, value: unknown, path: string): string | n
   if (isPlainObject(template)) {
     if (!isPlainObject(value)) return `${path}: itt egy objektum kell`;
     for (const key of Object.keys(template)) {
-      if (!(key in value)) return `${path}.${key}: hiányzik`;
+      if (!(key in value)) {
+        if (isOptionalKey(`${path}.${key}`)) continue;
+        return `${path}.${key}: hiányzik`;
+      }
       const problem = checkShape(template[key], value[key], `${path}.${key}`);
       if (problem) return problem;
     }
     for (const key of Object.keys(value)) {
-      if (!(key in template)) return `${path}.${key}: ismeretlen mező`;
+      if (!(key in template) && !isOptionalKey(`${path}.${key}`)) {
+        return `${path}.${key}: ismeretlen mező`;
+      }
     }
     return null;
   }
@@ -105,6 +116,12 @@ export function validateContent(raw: unknown): string | null {
     }
     if (id === "") {
       return `videó ${i + 1}: hiányzik a YouTube azonosító`;
+    }
+    if (
+      video.start !== undefined &&
+      (!Number.isFinite(video.start) || video.start < 0 || video.start > 21600)
+    ) {
+      return `videó ${i + 1}: a kezdés 0 és 21600 másodperc között legyen`;
     }
   }
 

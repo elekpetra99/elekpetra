@@ -722,6 +722,21 @@ export function VideosSection({ c, mutate }: Props) {
               max={90}
               onChange={upd(mutate, (d) => d.videos.items[i].meta)}
             />
+            <TextField
+              label="Kezdés (másodperc)"
+              value={v.start !== undefined ? String(v.start) : ""}
+              max={6}
+              mono
+              placeholder="pl. 3252 = 54:12"
+              onChange={(value) => {
+                const digits = value.replace(/\D/g, "");
+                mutate((d) => {
+                  if (digits === "") delete d.videos.items[i].start;
+                  else d.videos.items[i].start = Number(digits);
+                });
+              }}
+              hint="Opcionális — a lejátszás innen indul (54:12 = 54·60+12 = 3252)."
+            />
           </Row>
         ))}
       </div>
