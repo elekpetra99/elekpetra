@@ -48,6 +48,7 @@ function HeroContent() {
               width={portrait.width}
               height={portrait.height}
               fetchPriority="high"
+              draggable={false}
               style={heroVars}
             />
           </picture>
