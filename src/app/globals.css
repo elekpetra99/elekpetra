@@ -28,8 +28,9 @@
 
 html {
   scroll-padding-top: 76px; /* offset for fixed header (60px) + breathing room */
-  /* Explicit auto by default: touch devices must keep native instant scrolling. */
-  scroll-behavior: auto;
+  /* Smooth anchor scrolling on every device; reduced-motion below turns it
+     back to auto. */
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%; /* prevent iOS landscape text zoom */
   text-size-adjust: 100%;
   /* clip (not hidden) on html/body: hidden on body turns it into a scroll

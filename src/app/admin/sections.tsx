@@ -183,7 +183,7 @@ export function SiteSection({ c, mutate }: Props) {
           onChange={upd(mutate, (d) => d.site.hero.lead)}
           hint="Három sorban elfér a nyitóképernyőn; 320 karakternél hosszabb szöveg lelóghat."
         />
-        <LocField label="Gomb — mesterkurzusok" value={s.hero.ctaMasterclasses} max={24} hardCap onChange={upd(mutate, (d) => d.site.hero.ctaMasterclasses)} />
+        <LocField label="Gomb — rólam" value={s.hero.ctaMasterclasses} max={24} hardCap onChange={upd(mutate, (d) => d.site.hero.ctaMasterclasses)} />
         <LocField label="Gomb — kapcsolat" value={s.hero.ctaContact} max={24} hardCap onChange={upd(mutate, (d) => d.site.hero.ctaContact)} />
       </Group>
 

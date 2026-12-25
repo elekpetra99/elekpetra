@@ -61,7 +61,7 @@ function HeroContent() {
           <p className="lead">{t.hero.lead}</p>
           
           <div className="buttons">
-            <a href="#repertoire" className="btn btn-primary">{t.hero.ctaMasterclasses}</a>
+            <a href="#about" className="btn btn-primary">{t.hero.ctaMasterclasses}</a>
             <a href="#contact" className="btn btn-secondary">{t.hero.ctaContact}</a>
           </div>
         </div>
