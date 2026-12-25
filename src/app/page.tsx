@@ -57,10 +57,7 @@ function HeroContent() {
         {/* Text content */}
         <div className="hero-text">
           <p className="subtitle">{t.hero.tagline}</p>
-          <h1>
-            <span>Elek</span>
-            <span className="accent">Petra</span>
-          </h1>
+          <h1>Elek Petra</h1>
           <p className="lead">{t.hero.lead}</p>
           
           <div className="buttons">
