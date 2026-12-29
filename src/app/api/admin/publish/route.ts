@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import type { ContentBundle } from "@/lib/content";
 import { GitHubError, publishContent } from "@/lib/github";
+import { requireAdmin } from "@/lib/require-admin";
 import { validateContent } from "@/lib/validate-content";
 
 // Publish: the editor's content → one commit on main → the Vercel Git link
-// builds and deploys it, about a minute later. Middleware already requires a
-// session for every /api/admin/* route.
+// builds and deploys it, about a minute later. Middleware is the outer gate;
+// requireAdmin verifies the session again inside the handler.
 
 const MAX_BYTES = 400_000;
 const COMMIT_MESSAGE = "Tartalom: admin felületről közzétéve";
@@ -14,6 +15,9 @@ const fail = (reason: string, message: string, status: number) =>
   NextResponse.json({ ok: false, reason, message }, { status });
 
 export async function POST(request: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   if (!process.env.GITHUB_TOKEN) {
     return fail(
       "no_token",

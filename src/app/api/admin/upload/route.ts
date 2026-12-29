@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { commitFiles, GitHubError, nextGalleryId } from "@/lib/github";
 import { buildImageSet } from "@/lib/images";
+import { requireAdmin } from "@/lib/require-admin";
 
 // Upload a photo from the device: validates, builds the optimised variants,
 // and lands them on main in one commit.
@@ -20,6 +21,9 @@ const fail = (reason: string, message: string, status: number) =>
   NextResponse.json({ ok: false, reason, message }, { status });
 
 export async function POST(request: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   if (!process.env.GITHUB_TOKEN) {
     return fail(
       "no_token",
