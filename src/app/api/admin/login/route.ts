@@ -5,12 +5,26 @@ import { SESSION_COOKIE, SESSION_TTL_SECONDS, sessionCookieOptions, signSession 
 // In-memory speed bump: 5 attempts / 15 minutes / IP. Per instance and reset by
 // a cold start — honest about its limits; the real wall is host-level password
 // protection in front of the whole project.
+// The counter is incremented synchronously, before the first await, so a
+// parallel burst all counts itself instead of reading the same stale count.
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
+// Cap on distinct keys: past this, expired entries are dropped (and if still
+// over, the whole map is cleared) so a flood of keys cannot grow it forever.
+const MAX_KEYS = 5000;
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 const clientKey = (request: Request) =>
   request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+
+function prune(now: number) {
+  if (attempts.size <= MAX_KEYS) return;
+  for (const [key, record] of attempts) {
+    if (record.resetAt <= now) attempts.delete(key);
+  }
+  // Still over the cap: fail to a clean state rather than an unbounded one.
+  if (attempts.size > MAX_KEYS) attempts.clear();
+}
 
 export async function POST(request: Request) {
   if (!adminConfigured()) {
@@ -22,8 +36,15 @@ export async function POST(request: Request) {
 
   const key = clientKey(request);
   const now = Date.now();
+  prune(now);
+
   const record = attempts.get(key);
-  if (record && record.resetAt > now && record.count >= MAX_ATTEMPTS) {
+  const next = record && record.resetAt > now
+    ? { count: record.count + 1, resetAt: record.resetAt }
+    : { count: 1, resetAt: now + WINDOW_MS };
+  attempts.set(key, next);
+
+  if (next.count > MAX_ATTEMPTS) {
     return NextResponse.json({ error: "too_many_attempts" }, { status: 429 });
   }
 
@@ -33,10 +54,6 @@ export async function POST(request: Request) {
   const ok = password.length > 0 && verifyPassword(password, process.env.ADMIN_PASSWORD_HASH!);
 
   if (!ok) {
-    const next = record && record.resetAt > now
-      ? { count: record.count + 1, resetAt: record.resetAt }
-      : { count: 1, resetAt: now + WINDOW_MS };
-    attempts.set(key, next);
     // Same message for every failure: which part was wrong is not a hint we give.
     return NextResponse.json({ error: "invalid" }, { status: 401 });
   }
