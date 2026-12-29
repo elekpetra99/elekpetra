@@ -11,7 +11,9 @@ import type { NextConfig } from "next";
 //   and React's inline style attributes
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
+  // Same-origin framing only: no other site may frame the page (clickjacking),
+  // while the admin editor's own draft preview iframe (/?draft=1) still works.
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   {
@@ -26,11 +28,10 @@ const securityHeaders = [
       "connect-src 'self' https://api.web3forms.com",
       "base-uri 'none'",
       "form-action 'self'",
-      "frame-ancestors 'none'",
+      "frame-ancestors 'self'",
     ].join("; "),
   },
 ];
-
 
 // Content-versioned static images (?v=N in src) — allow browsers to keep
 // them without revalidating on every visit. Swap rule: always bump ?v= when
