@@ -1,5 +1,37 @@
 import type { NextConfig } from "next";
 
+// Baseline security headers on every response. The CSP keeps the origins the
+// page legitimately needs:
+// - i.ytimg.com: YouTube video thumbnails (the facades in Videos.tsx)
+// - www.youtube-nocookie.com: the embed only mounts after a click
+// - 'self' in frame-src: the admin editor's draft preview iframe
+// - api.web3forms.com in connect-src: the contact form POST (Contact.tsx)
+// - blob:/data: in img-src: admin upload previews (URL.createObjectURL)
+// - 'unsafe-inline' in script-src/style-src: Next's inlined bootstrap/JSON-LD
+//   and React's inline style attributes
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  {
+    key: "Content-Security-Policy-Report-Only",
+    value: [
+      "default-src 'self'",
+      "img-src 'self' data: blob: https://i.ytimg.com",
+      "font-src 'self'",
+      "frame-src 'self' https://www.youtube-nocookie.com",
+      "style-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline'",
+      "connect-src 'self' https://api.web3forms.com",
+      "base-uri 'none'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+    ].join("; "),
+  },
+];
+
+
 // Content-versioned static images (?v=N in src) — allow browsers to keep
 // them without revalidating on every visit. Swap rule: always bump ?v= when
 // changing image content.
@@ -29,6 +61,10 @@ const nextConfig: NextConfig = {
             },
           ]
         : []),
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
       {
         source: "/:name.jpg",
         headers: [
