@@ -100,7 +100,20 @@ export function validateContent(raw: unknown): string | null {
     }
   }
 
+  // The contact link is rendered straight into an <a href>; only web URLs.
+  if (!/^https?:\/\//.test(content.site.contact.instagramUrl.trim())) {
+    return "kapcsolat: az Instagram cím http:// vagy https:// kezdetű legyen";
+  }
+
   for (const [i, photo] of content.gallery.items.entries()) {
+    // The id also names the files galleryDeletions() removes from main
+    // (public/<id>.jpg, public/opt/<id>-*), so it may only be an id of the
+    // gallery namespace that nextGalleryId() mints: gallery- followed by at
+    // least two digits. Anything else could name the hero portrait or an
+    // article image and delete it on the next publish.
+    if (!/^gallery-\d{2,}$/.test(photo.id)) {
+      return `galéria ${i + 1}. fotó: az azonosító gallery-NN alakú legyen`;
+    }
     for (const axis of ["x", "y"] as const) {
       const n = photo.focus[axis];
       if (!Number.isFinite(n) || n < 0 || n > 100) {
@@ -129,8 +142,13 @@ export function validateContent(raw: unknown): string | null {
     if (!/^https?:\/\//.test(article.url.trim())) {
       return `cikk ${i + 1}: a hivatkozás http:// vagy https:// kezdetű legyen`;
     }
-    if (article.image.trim() !== "" && !article.image.trim().startsWith("/")) {
-      return `cikk ${i + 1}: a kép útvonala / jellel kezdődjön`;
+    // Site-relative path with a single leading slash (not "//host/x" or
+    // "/\host\x"), or an https:// URL; nothing else may be loaded as an image.
+    const image = article.image.trim();
+    const isSitePath = image.startsWith("/") && !image.startsWith("//") && !image.includes("\\");
+    const isHttpsUrl = image.startsWith("https://");
+    if (image !== "" && !isSitePath && !isHttpsUrl) {
+      return `cikk ${i + 1}: a kép útvonala / jellel vagy https:// címmel kezdődjön`;
     }
   }
 
