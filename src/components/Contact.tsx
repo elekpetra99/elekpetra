@@ -32,17 +32,19 @@ export function Contact() {
       return;
     }
 
-    // Runtime-configure via NEXT_PUBLIC env; falls back to graceful error if unset.
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-    if (accessKey) data.set("access_key", accessKey);
-
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        body: data,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          message: String(data.get("message") ?? ""),
+          botcheck: String(data.get("botcheck") ?? ""),
+        }),
       });
       const json = await res.json().catch(() => null);
-      if (res.ok && json?.success) {
+      if (res.ok && json?.ok) {
         form.reset();
         if (note) { note.textContent = c.form.sent; note.dataset.state = "ok"; }
       } else {
